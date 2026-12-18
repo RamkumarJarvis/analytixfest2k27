@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.env*
+data/
+
+.DS_Store
+*.sqlite*
+*.pem
+*.key

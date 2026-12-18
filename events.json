@@ -1,0 +1,205 @@
+{
+  "source": "https://analytixfest2k27.vercel.app/",
+  "date": "2027-01-19",
+  "timezone": "Asia/Kolkata",
+  "host": "PG Department of Data Science, Bishop Heber College (Autonomous)",
+  "venue": "Multipurpose Auditorium, Puthur, Tiruchirappalli 620017",
+  "advertisedFeeINRPerParticipant": 250,
+  "includes": [
+    "ID pass",
+    "Lunch",
+    "Refreshments"
+  ],
+  "selection": "Choose one standalone event alone, or up to one regular event per category. At least one event is required.",
+  "events": [
+    {
+      "activity": "Buildathon",
+      "sourceTitle": "VECNA'S PARADOX",
+      "category": "FLAGSHIP",
+      "standalone": true,
+      "minimum": 3,
+      "maximum": 4,
+      "time": "10:30 AM – 3:45 PM",
+      "venue": "Old Auditorium Lab",
+      "summary": "Bring configured laptops. Extend a licensed open-source project, complete a 100-minute sprint and defend the prototype.",
+      "coordinators": [
+        {
+          "name": "Arumugaperumal",
+          "phone": "+917010754100"
+        },
+        {
+          "name": "Kevin Lazarus B",
+          "phone": "+919043558840"
+        }
+      ]
+    },
+    {
+      "activity": "Paper Presentation",
+      "sourceTitle": "HAWKINS LAB DOSSIER",
+      "category": "TECHNICAL",
+      "standalone": false,
+      "minimum": 1,
+      "maximum": 2,
+      "time": "10:30 AM – 01:00 PM",
+      "venue": "Classroom 304, 3rd Floor, Admin Block",
+      "summary": "Submit a 250–300 word PDF abstract. Finalists email slides ahead, bring a USB copy and arrive 30 minutes early in formal dress.",
+      "coordinators": [
+        {
+          "name": "Rajakumar Azariah",
+          "phone": "+916369129270"
+        },
+        {
+          "name": "Nirmal G",
+          "phone": "+919003552548"
+        }
+      ]
+    },
+    {
+      "activity": "Bug Flayer",
+      "sourceTitle": "CEREBRO CODE",
+      "category": "TECHNICAL",
+      "standalone": false,
+      "minimum": 1,
+      "maximum": 2,
+      "time": "10:30 AM – 01:00 PM",
+      "venue": "CS Lab 1 & 2, PG Block",
+      "summary": "Answer 30 questions on algorithms, Java and Python in 20 minutes. Finalists debug seven programs. No internet, phones or AI.",
+      "coordinators": [
+        {
+          "name": "Aravinthan G",
+          "phone": "+918344476965"
+        },
+        {
+          "name": "Amala Binisha",
+          "phone": "+919363477258"
+        }
+      ]
+    },
+    {
+      "activity": "Data Investigation",
+      "sourceTitle": "HELLFIRE QUERY",
+      "category": "TECHNICAL",
+      "standalone": false,
+      "minimum": 1,
+      "maximum": 2,
+      "time": "10:30 AM – 01:00 PM",
+      "venue": "CS Lab 3, PG Block",
+      "summary": "Bring a laptop. After a quiz, clean the supplied data and build an original dashboard using Excel or Power BI.",
+      "coordinators": [
+        {
+          "name": "Thirupugazh",
+          "phone": "+918870664958"
+        },
+        {
+          "name": "Yogalakshmi",
+          "phone": "+916374873809"
+        }
+      ]
+    },
+    {
+      "activity": "Prompt Engineering",
+      "sourceTitle": "Promptecna",
+      "category": "TECHNICAL",
+      "standalone": false,
+      "minimum": 1,
+      "maximum": 2,
+      "time": "10:30 AM – 01:00 PM",
+      "venue": "CS Lab 3, PG Block",
+      "summary": "Recreate a reference image with an original prompt. Submit the image and exact prompt.",
+      "coordinators": [
+        {
+          "name": "Dharani",
+          "phone": "+919361782421"
+        },
+        {
+          "name": "Pricilla",
+          "phone": "+919361614050"
+        }
+      ]
+    },
+    {
+      "activity": "Franchise Auction",
+      "sourceTitle": "ARCADE DRAFT",
+      "category": "NON-TECHNICAL",
+      "standalone": true,
+      "minimum": 2,
+      "maximum": 2,
+      "time": "10:30 AM – 03:45 PM",
+      "venue": "Multipurpose Auditorium",
+      "summary": "Take an IPL quiz, then draft 12 players under role limits with a virtual ₹100 crore budget. Bids are binding.",
+      "coordinators": [
+        {
+          "name": "Bhuvaneshwaran",
+          "phone": "+916374239010"
+        },
+        {
+          "name": "Vijay",
+          "phone": "+91 6382243451"
+        }
+      ]
+    },
+    {
+      "activity": "Corporate Walk",
+      "sourceTitle": "HELLFIRE BOARDROOM",
+      "category": "NON-TECHNICAL",
+      "standalone": false,
+      "minimum": 1,
+      "maximum": 4,
+      "time": "01:45 PM – 04:00 PM",
+      "venue": "Classroom 304, 3rd Floor, Admin Block",
+      "summary": "Solo or same-gender groups. Wear business attire for a judged walk and a performance round.",
+      "coordinators": [
+        {
+          "name": "Afreen",
+          "phone": "+918220377660"
+        },
+        {
+          "name": "Thanusiya",
+          "phone": "+918667319551"
+        }
+      ]
+    },
+    {
+      "activity": "Ad-Zap",
+      "sourceTitle": "SURFER BOY PITCH",
+      "category": "NON-TECHNICAL",
+      "standalone": false,
+      "minimum": 5,
+      "maximum": 6,
+      "time": "01:45 PM – 04:00 PM",
+      "venue": "Multipurpose Auditorium",
+      "summary": "Prelims apply above five teams. Finalists draw a topic and get five minutes each to prepare and perform.",
+      "coordinators": [
+        {
+          "name": "Divya",
+          "phone": "+918220136332"
+        },
+        {
+          "name": "Emema",
+          "phone": "+918870540464"
+        }
+      ]
+    },
+    {
+      "activity": "Treasure Hunt",
+      "sourceTitle": "DUNGEONS & DATA",
+      "category": "NON-TECHNICAL",
+      "standalone": false,
+      "minimum": 3,
+      "maximum": 4,
+      "time": "01:45 PM – 04:00 PM",
+      "venue": "Campus Open Playfield",
+      "summary": "Qualify through a knowledge and aptitude test. Follow clues in order without outside help or unauthorised devices.",
+      "coordinators": [
+        {
+          "name": "Jerlin",
+          "phone": "+918637691324"
+        },
+        {
+          "name": "TBD Coordinator",
+          "phone": "+910000000000"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+---
+import "@fontsource-variable/dm-sans/wght.css";
+import "@fontsource-variable/source-serif-4/wght.css";
+import "@fontsource-variable/source-serif-4/wght-italic.css";
+import "lenis/dist/lenis.css";
+import "@fontsource-variable/manrope/wght.css";
+import "../style.css";
+import { slide } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
+import Navigation from "../bits/navigation-15";
+import Footer from "../bits/footer-2";
+const home = Astro.url.pathname === "/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{home?'AnalytixFest 2K27':'Registration · AnalytixFest 2K27'} | Bishop Heber College</title>
+    <link rel="icon" href="/crest.png" />
+    <ClientRouter />
+    <noscript>
+      <style is:inline>
+        .staggered-text > span,
+        .festival > div,
+        .festival [data-motion],
+        .footer-content,
+        .footer-content > * {
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        #entry,
+        .mast button {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body id="top" class:list={{ home }}>
+    <Navigation client:load home={home} />
+    <main transition:animate={slide({ duration: "0.35s" })}>
+      <slot />
+    </main>
+    <Footer client:load home={home} />
+    <script>
+      import gsap from "gsap";
+      import { ScrollTrigger } from "gsap/ScrollTrigger";
+      import Lenis from "lenis";
+
+      gsap.registerPlugin(ScrollTrigger);
+      document.addEventListener("astro:page-load", () => {
+        const ac = new AbortController();
+        const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const photo = document.querySelector(".hero-photo");
+
+        const lenis = still
+          ? null
+          : new Lenis({ autoRaf: true, anchors: false, lerp: 0.13 });
+        lenis?.on("scroll", ScrollTrigger.update);
+        document
+          .querySelectorAll<HTMLAnchorElement>('a[href*="#"]')
+          .forEach((link) => {
+            if (link.pathname !== location.pathname || !link.hash) return;
+            const target = document.getElementById(link.hash.slice(1));
+            if (!target) return;
+            link.addEventListener(
+              "click",
+              (event) => {
+                if (
+                  event.metaKey ||
+                  event.ctrlKey ||
+                  event.shiftKey ||
+                  event.altKey
+                )
+                  return;
+                event.preventDefault();
+                history.replaceState(history.state, "", link.hash);
+                if (lenis) lenis.scrollTo(target, { duration: 0.8 });
+                else target.scrollIntoView();
+                target.tabIndex = -1;
+                target.focus({ preventScroll: true });
+              },
+              { signal: ac.signal },
+            );
+          });
+        const ctx = gsap.context(() => {
+          if (still) return;
+          gsap.from(".intro > *, .introReg > *", {
+            y: 22,
+            opacity: 0,
+            stagger: 0.085,
+            duration: 0.75,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          });
+          document.querySelectorAll(".reveal").forEach((el) =>
+            gsap.from(el, {
+              y: 28,
+              opacity: 0,
+              duration: 0.75,
+              ease: "power2.out",
+              scrollTrigger: { trigger: el, start: "top 94%", once: true },
+              clearProps: "transform,opacity",
+            }),
+          );
+          if (photo)
+            gsap.to(photo, {
+              scale: 1.06,
+              yPercent: 3,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".hero",
+                start: "top top",
+                end: "bottom top",
+                scrub: true,
+              },
+            });
+        });
+        document.addEventListener(
+          "astro:before-swap",
+          () => {
+            ac.abort();
+            ctx.revert();
+            lenis?.destroy();
+          },
+          { once: true },
+        );
+      });
+    </script>
+  </body>
+</html>

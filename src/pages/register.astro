@@ -1,0 +1,16 @@
+---
+import Site from "../layouts/Site.astro";
+import Wizard from "../bits/wizard-4";
+import "../registration.css";
+const ready = Boolean(
+  process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET,
+);
+const initial = Astro.url.searchParams.get("event");
+---
+
+<Site>
+  <noscript>
+    Enable JavaScript to choose your events and review your registration.
+  </noscript>
+  <Wizard client:load initial={initial} ready={ready} />
+</Site>

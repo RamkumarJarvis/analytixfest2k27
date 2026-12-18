@@ -1,0 +1,205 @@
+---
+import { events } from "../../events.json";
+import Site from "../layouts/Site.astro";
+import StaggeredText from "../bits/staggered-text";
+import Gallery from "../bits/gallery-2";
+import PondImage from "../bits/pond-image";
+import {
+  ArrowUpRight,
+  ArrowDown,
+  CalendarDays,
+  MapPin,
+  Ticket,
+} from "@lucide/astro";
+const schedule = [
+  ["08:30 AM", "Registration & ID collection", "Auditorium foyer"],
+  ["09:30 AM", "Inaugural ceremony", "Multipurpose Auditorium"],
+  [
+    "10:30 AM",
+    "Technical events, Buildathon & Franchise Auction",
+    "Labs and auditorium",
+  ],
+  ["01:00 PM", "Lunch break", "Dining Hall & Quadrangle"],
+  [
+    "01:45 PM",
+    "Corporate Walk, Ad-Zap & Treasure Hunt",
+    "Admin Block, auditorium and playfield",
+  ],
+  ["04:45 PM", "Valedictory & awards", "Multipurpose Auditorium"],
+];
+---
+
+<Site>
+  <section class="hero">
+    <img
+      class="hero-photo"
+      src="/students.webp"
+      alt="Students gathered around a laptop on campus"
+      fetchpriority="high"
+      width="1672"
+      height="941"
+    />
+    <div class="wrap intro">
+      <p class="eyebrow">PG Department of Data Science</p>
+      <h1>
+        AnalytixFest <em>2K27</em>
+      </h1>
+      <p class="lead">
+        A state-level intercollegiate symposium
+        <br /> on data science and analytics.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/register">
+          Register now <ArrowUpRight />
+        </a>
+        <a href="#events" class="explore">
+          Explore events <ArrowDown />
+        </a>
+      </div>
+    </div>
+    <div class="wrap info">
+      <div>
+        <CalendarDays />
+        <span>
+          19 January 2027<small>Tuesday · 8:30 AM IST</small>
+        </span>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Bishop+Heber+College+Tiruchirappalli">
+        <MapPin />
+        <span>
+          Multipurpose Auditorium<small>Bishop Heber College, Trichy</small>
+        </span>
+      </a>
+      <div>
+        <Ticket />
+        <span>
+          ₹250 per participant<small>Lunch &amp; refreshments included</small>
+        </span>
+      </div>
+      <div class="timer" aria-label="Time until check-in">
+        {["Days", "Hrs", "Min", "Sec"].map((unit) => (
+          <span>
+            <b>00</b>
+            <small>{unit}</small>
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="wrap about block" id="about">
+    <div class="reveal">
+      <p class="eyebrow">The symposium</p>
+      <h2 aria-label="A day at Bishop Heber.">
+        <StaggeredText
+          client:visible
+          as="span"
+          text="A day at Bishop Heber."
+          direction="bottom"
+          delay={60}
+          blur={false}
+        />
+      </h2>
+      <p>
+        Join students from across Tamil Nadu for nine competitions, from
+        debugging code and presenting research to pitching an ad on stage.
+      </p>
+      <p>
+        Enter the Buildathon or Franchise Auction on its own, or pair one
+        technical event with one non-technical event. Your pass includes an ID,
+        lunch, refreshments and a participation certificate.
+      </p>
+      <a class="textlink" href="https://bhc.edu.in/">
+        Visit the college <ArrowUpRight />
+      </a>
+    </div>
+    <div class="campus reveal">
+      <PondImage
+        client:visible
+        src="/campus.jpg"
+        alt="Bishop Heber College campus"
+        radius={24}
+        aspectRatio={1.38}
+        autoplay={false}
+        force={0.24}
+        chromatic={0.01}
+      />
+    </div>
+  </section>
+  <div id="events">
+    <Gallery client:load />
+    <noscript>
+      <style is:inline>
+        .festival,
+        .timer {
+          display: none !important;
+        }
+      </style>
+      <div class="wrap block">
+        <h2>Competitions</h2>
+        {events.map((e) => (
+          <article>
+            <h3>{e.activity}</h3>
+            <p>
+              {e.time} · {e.venue}
+            </p>
+            <p>{e.summary}</p>
+          </article>
+        ))}
+      </div>
+    </noscript>
+  </div>
+  <section class="wrap block schedule" id="schedule">
+    <div class="reveal">
+      <p class="eyebrow">19 January 2027 · IST</p>
+      <h2>The programme</h2>
+      <p>Check in at the auditorium foyer from 8:30 AM.</p>
+      <a class="btn" href="/register">
+        Get your pass <ArrowUpRight />
+      </a>
+    </div>
+    <ol>
+      {schedule.map(([time, title, location]) => (
+        <li class="reveal">
+          <time>{time}</time>
+          <div>
+            <h3>{title}</h3>
+            {location}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+</Site>
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const timer = document.querySelector(".timer");
+    if (!timer) return;
+    const numbers = timer.querySelectorAll("b");
+    function tick() {
+      const t = Math.floor(
+        (Date.parse("2027-01-19T08:30:00+05:30") - Date.now()) / 1000,
+      );
+      if (t <= 0) {
+        timer!.textContent =
+          t > -33300 ? "Symposium in progress" : "Symposium concluded";
+        return;
+      }
+      const values = [
+        Math.floor(t / 86400),
+        Math.floor(t / 3600) % 24,
+        Math.floor(t / 60) % 60,
+        t % 60,
+      ];
+      numbers.forEach(
+        (n, i) => (n.textContent = String(values[i]).padStart(2, "0")),
+      );
+    }
+    tick();
+    const interval = setInterval(tick, 1000);
+    document.addEventListener(
+      "astro:before-swap",
+      () => clearInterval(interval),
+      { once: true },
+    );
+  });
+</script>
