@@ -105,8 +105,10 @@ export default function Wizard4({
   const [selected, setSelected] = useState<number[]>(() =>
     events.flatMap((_, i) => (String(i) === initial ? [i] : [])),
   );
+  const [interactive, setInteractive] = useState(false);
   // A static page is built without its query string, so read ?event= here.
   useEffect(() => {
+    setInteractive(true);
     if (initial !== null) return;
     const wanted = new URLSearchParams(location.search).get("event");
     const id = events.findIndex((_, i) => String(i) === wanted);
@@ -285,7 +287,11 @@ export default function Wizard4({
             </p>
             <div role="group" aria-label="Events" className="event-options">
               {groups.map((group) => (
-                <fieldset key={group} className="choice-group">
+                <fieldset
+                  key={group}
+                  className="choice-group"
+                  disabled={!interactive}
+                >
                   <legend>{group}</legend>
                   {programme
                     .filter((event) => event.group === group)
@@ -524,9 +530,14 @@ export default function Wizard4({
                 form="entry"
                 className="btn next"
                 type="submit"
-                disabled={!selected.length}
+                disabled={!interactive || !selected.length}
               >
-                {step === 0 ? "Continue" : "Review registration"} <ArrowRight />
+                {!interactive
+                  ? "Loading…"
+                  : step === 0
+                    ? "Continue"
+                    : "Review registration"}{" "}
+                <ArrowRight />
               </button>
             </div>
           )}

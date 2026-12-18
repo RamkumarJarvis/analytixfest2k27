@@ -31,6 +31,16 @@ try {
           return [r.x, r.width];
         }),
       );
+    let resume;
+    const loaded = new Promise((resolve) => {
+      resume = resolve;
+    });
+    if (width === 390) {
+      await page.route("**/wizard-4.*.js", async (route) => {
+        await loaded;
+        await route.continue();
+      });
+    }
     await page.goto(base + "/");
     await page.locator(".theme-key").waitFor();
     await page.evaluate(() => document.fonts.ready);
@@ -45,6 +55,12 @@ try {
     await page.locator('.hero-actions a[href="/register"]').first().click();
     await page.waitForURL("**/register");
     await page.locator(".fee-guide").waitFor();
+    if (width === 390) {
+      assert(await page.locator(".choice input").first().isDisabled());
+      assert(await page.locator(".next").isDisabled());
+    }
+    resume();
+    await page.locator(".choice input:enabled").first().waitFor();
     assert.deepEqual(await page.evaluate(() => window.tracks), []);
     await page.locator(".theme-key").waitFor();
     await page.evaluate(() => document.fonts.ready);
