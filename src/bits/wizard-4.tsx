@@ -1,5 +1,5 @@
 "use client";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -105,6 +105,13 @@ export default function Wizard4({
   const [selected, setSelected] = useState<number[]>(() =>
     events.flatMap((_, i) => (String(i) === initial ? [i] : [])),
   );
+  // A static page is built without its query string, so read ?event= here.
+  useEffect(() => {
+    if (initial !== null) return;
+    const wanted = new URLSearchParams(location.search).get("event");
+    const id = events.findIndex((_, i) => String(i) === wanted);
+    if (id >= 0) setSelected([id]);
+  }, [initial]);
   const [step, setStep] = useState(0);
   const [sizes, setSizes] = useState(() => events.map((e) => e.minimum));
   const [entry, setEntry] = useState<Entry | null>(null);

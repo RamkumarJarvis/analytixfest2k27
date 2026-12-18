@@ -2,6 +2,8 @@ import type { APIRoute } from "astro";
 import { mkdirSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { price } from "../../registration";
+// With no body, the static Vercel build writes no file for this route.
+export const GET: APIRoute = () => new Response(null, { status: 404 });
 export const POST: APIRoute = async ({ request }) => {
   const key = process.env.RAZORPAY_KEY_ID,
     secret = process.env.RAZORPAY_KEY_SECRET;

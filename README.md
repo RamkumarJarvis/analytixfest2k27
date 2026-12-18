@@ -2,6 +2,12 @@
 
 Use Node 24 and npm. Run `npm ci`, then `npm run dev`. With the site on localhost port 4321 and Chrome installed, `node check.mjs` exercises the home and registration pages at three widths. Production uses `npm run build` followed by `npm start`.
 
+## Vercel preview
+
+`vercel.json` builds a static preview with `VERCEL=1 npm run build`. This build has no Node server, API route, database or checkout. Registration shows "Preview only" and nothing is submitted, charged or stored, even if Razorpay keys are set on the Vercel project. A plain `npm run build` still produces the Node server with SQLite storage.
+
+To try it locally, run `VERCEL=1 npm run build`, then `VERCEL=1 npx astro preview --port 4579`, then `node tests/preview.mjs`. This replaces dist/, so run `npm run build` again before `npm start`.
+
 ## Checkout
 
 Without both RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in the Node process environment, registration only previews a roster and fee. No entry is submitted. Use test credentials first. Configure automatic capture and serve over HTTPS. Never expose the secret in client code. Use a single Node service with persistent, private storage for data/entries.sqlite. Back up that file and restrict access because it holds participant information.
