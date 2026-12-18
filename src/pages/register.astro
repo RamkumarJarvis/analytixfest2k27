@@ -12,5 +12,7 @@ const initial = Astro.url.searchParams.get("event");
   <noscript>
     Enable JavaScript to choose your events and review your registration.
   </noscript>
-  <Wizard client:load initial={initial} ready={ready} />
+  <div class="registration-entrance">
+    <Wizard client:load initial={initial} ready={ready} />
+  </div>
 </Site>

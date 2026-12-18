@@ -17,7 +17,7 @@ try {
   await p.waitForTimeout(1500);
   console.log(await p.evaluate(() => scrollY));
   await p.screenshot({ path: "/tmp/mgallery.png" });
-  await p.locator(".festival ul").focus();
+  await p.locator(".event-stage [role=region]").focus();
   await p.keyboard.press("ArrowRight");
   await p.waitForTimeout(500);
   console.log(await p.locator(".event-copy h3").innerText());

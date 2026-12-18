@@ -86,14 +86,17 @@ const home = Astro.url.pathname === "/";
           });
         const ctx = gsap.context(() => {
           if (still) return;
-          gsap.from(".intro > *, .introReg > *", {
-            y: 22,
-            opacity: 0,
-            stagger: 0.085,
-            duration: 0.75,
-            ease: "power3.out",
-            clearProps: "transform,opacity",
-          });
+          gsap.from(
+            document.querySelectorAll(".intro > *, .registration-entrance"),
+            {
+              y: 22,
+              opacity: 0,
+              stagger: 0.085,
+              duration: 0.75,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+            },
+          );
           document.querySelectorAll(".reveal").forEach((el) =>
             gsap.from(el, {
               y: 28,

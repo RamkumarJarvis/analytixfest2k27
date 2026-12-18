@@ -20,7 +20,7 @@ try {
     await p.locator(".explore").click();
     await p.waitForTimeout(1250);
     assert(await p.evaluate(() => scrollY > 450));
-    assert.equal(await p.locator(".festival li").count(), 9);
+    assert.equal(await p.locator(".festival .event-marker").count(), 9);
     await p.getByRole("button", { name: "Next event" }).click();
     await p.waitForTimeout(950);
     assert.match(

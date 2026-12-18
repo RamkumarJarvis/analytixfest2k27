@@ -167,7 +167,7 @@ export default function Wizard4({
   }
   return (
     <div className="wrap registration">
-      <div className="reg-heading introReg">
+      <div className="reg-heading">
         <div>
           <p className="eyebrow">AnalytixFest 2K27</p>
           <h1>Event registration</h1>

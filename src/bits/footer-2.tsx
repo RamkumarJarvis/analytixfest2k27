@@ -20,12 +20,12 @@ export default function Footer2({ home }: { home: boolean }) {
   };
 
   const itemVariants = {
-    hidden: { opacity: 1, y: reduce ? 0 : 12 },
+    hidden: { opacity: 1, y: 12 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.6,
+        duration: reduce ? 0 : 0.6,
         ease: [0.22, 1, 0.36, 1] as [number, number, number, number],
       },
     },

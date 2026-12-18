@@ -25,3 +25,5 @@ The footer panorama is a still at 00:38 from the [college introduction](https://
 The three-step registration flow adapts React Bits Pro Wizard 4 and Forms 14. The event chooser uses the minimum team sizes for its initial estimate. Team details use email addresses to count shared participants, and the server recalculates the amount at checkout. The existing restrictions on standalone and combined events apply throughout.
 
 After building, run `sh tests/registration.sh` for a local simulated payment, duplicate email and team-size test. It uses Chrome, a temporary SQLite directory and port 4578. It does not charge a card or verify a real merchant account.
+
+The events section uses React Bits Pro Parallax Carousel with snap navigation and a static image fallback. Its centre index drives the details and registration link. The shadcn registry reads REACTBITS_LICENSE_KEY from the environment for future installs.
