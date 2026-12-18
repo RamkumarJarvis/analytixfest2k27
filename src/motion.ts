@@ -11,7 +11,6 @@ export function installMotion() {
   dispose?.();
   const media = gsap.matchMedia();
   const hero = document.querySelector<HTMLElement>(".hero-photo");
-  if (!hero) return;
   const root = document.documentElement;
   const key = document.querySelector<HTMLButtonElement>(".theme-key")!;
   const dark = () => root.dataset.theme !== "light";
@@ -39,6 +38,36 @@ export function installMotion() {
       delete root.dataset.switching;
     }
   };
+  media.add("(prefers-reduced-motion: no-preference)", () => {
+    // A short footer cannot scroll all the way to a normal heading's endpoint.
+    gsap.fromTo(
+      ".footer-mark",
+      { filter: "blur(6px)", opacity: 0.38, y: 16 },
+      {
+        filter: "blur(0px)",
+        opacity: 1,
+        y: 0,
+        ease: "power1.out",
+        scrollTrigger: {
+          trigger: ".footer-mark",
+          start: "top bottom",
+          end: "clamp(top 74%)",
+          scrub: true,
+        },
+      },
+    );
+  });
+  if (!hero) {
+    // The registration wizard changes the page height as students edit teams.
+    const resize = new ResizeObserver(() => ScrollTrigger.refresh());
+    resize.observe(document.getElementById("main")!);
+    dispose = () => {
+      resize.disconnect();
+      media.revert();
+    };
+    document.addEventListener("astro:before-swap", dispose, { once: true });
+    return;
+  }
   const prints = new ResizeObserver((entries) => {
     for (const {
       target,
@@ -267,23 +296,6 @@ export function installMotion() {
       },
       { signal },
     );
-    // A short footer cannot scroll all the way to a normal heading's endpoint.
-    gsap.fromTo(
-      ".footer-mark",
-      { filter: "blur(6px)", opacity: 0.38, y: 16 },
-      {
-        filter: "blur(0px)",
-        opacity: 1,
-        y: 0,
-        ease: "power1.out",
-        scrollTrigger: {
-          trigger: ".footer-mark",
-          start: "top bottom",
-          end: "clamp(top 74%)",
-          scrub: true,
-        },
-      },
-    );
     return () => {
       reveals.disconnect();
       active.forEach((effect) => effect.cancel());
@@ -420,4 +432,10 @@ export function installMotion() {
 document.addEventListener("astro:before-swap", (event) => {
   const theme = document.documentElement.dataset.theme;
   if (theme) event.newDocument.documentElement.dataset.theme = theme;
+  const toggle =
+    event.newDocument.querySelector<HTMLButtonElement>(".theme-key");
+  if (toggle) {
+    toggle.hidden = false;
+    toggle.setAttribute("aria-pressed", String(theme === "light"));
+  }
 });

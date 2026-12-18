@@ -5,10 +5,23 @@ import "../style.css";
 import "../studio.css";
 import "lenis/dist/lenis.css";
 import "../motion.css";
+import "../campus.css";
+import { Sun, Moon } from "@lucide/astro";
 import { ClientRouter } from "astro:transitions";
 import Navigation from "../bits/navigation-2";
 import Footer from "../bits/footer-8";
 const home = Astro.url.pathname === "/";
+const origin = "https://analytixfest2k27-woad.vercel.app";
+const canonical = new URL(home ? "/" : "/register", origin).href;
+const title = home
+  ? "AnalytixFest 2K27 | Bishop Heber College"
+  : "Registration · AnalytixFest 2K27 | Bishop Heber College";
+const description = home
+  ? "Explore nine intercollegiate competitions at Bishop Heber College, Tiruchirappalli, on 19 January 2027. Find team sizes, venues and the day's schedule."
+  : "Choose your AnalytixFest events, check team sizes and review fees for 19 January 2027 at Bishop Heber College, Tiruchirappalli.";
+const image = new URL("/analytixfest-2027.jpg", origin).href;
+const alt =
+  "AnalytixFest 2K27, 19 January 2027, at the Bishop Heber College entrance in Tiruchirappalli.";
 ---
 
 <!doctype html>
@@ -16,7 +29,25 @@ const home = Astro.url.pathname === "/";
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{home?'AnalytixFest 2K27':'Registration · AnalytixFest 2K27'} | Bishop Heber College</title>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AnalytixFest 2K27" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={alt} />
     <link rel="icon" href="/crest.png" />
     <ClientRouter fallback="swap" />
     <script is:inline>
@@ -77,6 +108,29 @@ const home = Astro.url.pathname === "/";
       Skip to content
     </a>
     <Navigation client:load home={home} />
+    <button
+      class="theme-key"
+      type="button"
+      aria-label="Light theme"
+      aria-pressed="false"
+      hidden
+    >
+      <Sun size={19} />
+      <Moon size={19} />
+      <svg
+        width="24"
+        height="16"
+        viewBox="0 0 30 16"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        aria-hidden="true"
+      >
+        <path opacity=".22" d="M3.5 2.5l5.5 5.5-5.5 5.5" />
+        <path opacity=".48" d="M12 2.5l5.5 5.5-5.5 5.5" />
+        <path d="M20.5 2.5l5.5 5.5-5.5 5.5" />
+      </svg>
+    </button>
     <main id="main" tabindex="-1">
       <slot />
     </main>

@@ -1,4 +1,4 @@
-/* The theme belongs to the festival, leaving checkout independent. */
+/* Shared festival navigation, theme and footer. */
 .home:has(.theme-key) {
   --gate: url(/gate-dusk.webp);
   --veil: #08090e;

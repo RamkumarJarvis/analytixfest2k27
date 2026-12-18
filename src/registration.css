@@ -636,11 +636,25 @@
   max-width: 72ch;
   font-size: 16px;
 }
-.cost-note {
-  margin-top: 12px;
+.fee-guide {
+  margin-top: 8px;
 }
-.cost-note a {
-  min-height: 0;
+.fee-guide summary::after {
+  content: "+";
+  font-size: 20px;
+}
+.fee-guide[open] summary::after {
+  content: "−";
+}
+.fee-guide p {
+  margin-bottom: 12px;
+}
+.fee-guide a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.selection-help:not(:empty) {
+  margin-top: 10px;
 }
 .selection-help {
   font-size: 15px;
@@ -789,8 +803,51 @@
 }
 @media (max-width: 740px) {
   .registration-page .registration {
-    padding-top: 96px;
-    width: 90%;
+    --gutter: clamp(22px, 7vw, 42px);
+    padding-block: 102px 48px;
+    width: calc(100% - 2 * var(--gutter));
+  }
+  .registration-page .registration h1 {
+    font-size: clamp(30px, 8.7vw, 40px);
+  }
+  .registration-page .registration h2 {
+    font-size: clamp(25px, 7vw, 32px);
+    margin-bottom: 14px;
+  }
+  .registration-page .reg-layout {
+    margin-top: 32px;
+  }
+  .registration-page .preview-note {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 12px 14px;
+  }
+  .registration-page .preview-note svg {
+    margin-top: 2px;
+  }
+  .registration-page .choice-group {
+    margin-top: 26px;
+  }
+  .registration-page .choice-group + .choice-group {
+    margin-top: 36px;
+  }
+  .registration-page .fee-guide summary {
+    font-size: 14px;
+  }
+  .registration-page .choice {
+    gap: 10px;
+  }
+  .registration-page .choice img {
+    flex-shrink: 0;
+  }
+  .registration-page .option summary {
+    min-height: 44px;
+  }
+  .registration-page .option {
+    padding-block: 10px 6px;
+  }
+  .registration-page .choice-text {
+    text-wrap: pretty;
   }
   .registration-page .progress {
     width: 100%;
@@ -824,7 +881,8 @@
     flex-wrap: wrap;
   }
   .registration-page .next-row {
-    padding-inline: 4%;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
     gap: 6px;
   }
   .registration-page .next-row .btn {
@@ -851,6 +909,69 @@
   }
   .option details {
     margin-left: 6px;
+  }
+}
+[data-theme="light"] .registration-page .registration {
+  --edge: #c5c9cf;
+  &
+    :is(
+      .hint,
+      .step-count,
+      .selection-help,
+      .roster p,
+      .review-group p,
+      .person span,
+      .choice small,
+      summary,
+      .pass-body p,
+      .pass-body small,
+      .picks > span
+    ) {
+    color: #414b59;
+  }
+  & .progress li > span:first-child > span {
+    color: #485260;
+  }
+  & .progress li > span:first-child > span:first-child {
+    background: transparent;
+  }
+  & .progress li > span[aria-current] > span:first-child {
+    background: var(--ink);
+    color: white;
+  }
+  & :is(.preview-note, .closed) {
+    background: #f1e8db;
+    color: #704113;
+  }
+  & :is(.choice.picked, .size-control:enabled:hover) {
+    background: #e2e8ed;
+    border-color: #61748b;
+  }
+  & .choice:has(:disabled) {
+    color: #535b65;
+  }
+  & :is(.choice .reason, .notice, #field-error, #roster-error, #status) {
+    color: #863a10;
+  }
+  & :is(.fields, #lookup) input {
+    background: white;
+    color: var(--ink);
+  }
+  & input::placeholder {
+    color: #5e6674;
+  }
+  & :is(.pass, .pass-panel, .next-row) {
+    background: #e9ebee;
+  }
+  & .box input {
+    background: white;
+    border-color: #596675;
+  }
+  & .box input:checked {
+    background: var(--ink);
+  }
+  & .box svg {
+    color: white;
   }
 }
 @media print {

@@ -65,13 +65,12 @@ export default function Navigation2({ home }: { home: boolean }) {
   const root = useRef<HTMLElement>(null);
   const veil = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!home) return;
     const sync = () =>
       veil.current?.toggleAttribute("data-scrolled", window.scrollY > 40);
     sync();
     window.addEventListener("scroll", sync, { passive: true });
     return () => window.removeEventListener("scroll", sync);
-  }, [home]);
+  }, []);
   const reduce = useReducedMotion();
   const transition = {
     duration: reduce ? 0 : 0.3,
@@ -98,25 +97,23 @@ export default function Navigation2({ home }: { home: boolean }) {
   );
   return (
     <header className="mast">
-      {home && (
-        <div ref={veil} className="nav-veil" aria-hidden="true">
-          {[0.5, 1, 2, 4, 8, 16].map((radius, i) => {
-            const stop = (n: number) => ((i + n) * 100) / 7 + "%";
-            const mask = `linear-gradient(to top,transparent ${stop(0)},black ${stop(1)},black ${stop(2)},transparent ${stop(3)})`;
-            return (
-              <div
-                key={radius}
-                style={{
-                  maskImage: mask,
-                  WebkitMaskImage: mask,
-                  backdropFilter: `blur(${radius}px)`,
-                  WebkitBackdropFilter: `blur(${radius}px)`,
-                }}
-              />
-            );
-          })}
-        </div>
-      )}
+      <div ref={veil} className="nav-veil" aria-hidden="true">
+        {[0.5, 1, 2, 4, 8, 16].map((radius, i) => {
+          const stop = (n: number) => ((i + n) * 100) / 7 + "%";
+          const mask = `linear-gradient(to top,transparent ${stop(0)},black ${stop(1)},black ${stop(2)},transparent ${stop(3)})`;
+          return (
+            <div
+              key={radius}
+              style={{
+                maskImage: mask,
+                WebkitMaskImage: mask,
+                backdropFilter: `blur(${radius}px)`,
+                WebkitBackdropFilter: `blur(${radius}px)`,
+              }}
+            />
+          );
+        })}
+      </div>
       {activeMenu === "mobile" && (
         <div
           aria-hidden="true"

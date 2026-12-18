@@ -16,7 +16,7 @@ import {
   advertisedFeeINRPerParticipant as fee,
 } from "../../events.json";
 import { price, type Entry } from "../registration";
-import { groups, programme, selectionGuide } from "../programme";
+import { groups, programme } from "../programme";
 import { TeamForm, CollegeFields } from "./forms-14";
 import Checkout from "../Checkout";
 const cx = (...c: (string | false | null | undefined)[]) =>
@@ -239,8 +239,7 @@ export default function Wizard4({
         <div className="preview-note">
           <Info size={17} />
           <span>
-            <strong>Preview only.</strong> You can review your team and fees.
-            Submissions and payments are closed.
+            <strong>Preview only.</strong> Registration and payments are closed.
           </span>
         </div>
       )}
@@ -264,17 +263,25 @@ export default function Wizard4({
             {["Choose your events", "Team details", "Review your entry"][step]}
           </h2>
           <section hidden={step !== 0}>
-            <p className="hint">{selectionGuide}</p>
-            <p className="hint cost-note">
-              ₹{fee} per participant. This form counts a shared email once
-              across events. Confirm repeat-entry charges with the{" "}
-              <a href="#contact">organisers</a>.
+            <p className="hint">
+              Enter one event or pair a technical event with a non-technical
+              one. Standalone events must be entered alone.
             </p>
+            <details className="fee-guide">
+              <summary>₹{fee} per person · Rules &amp; fees</summary>
+              <p className="hint">
+                You can pair Bug Flayer with Ad-Zap. Choose Buildathon or
+                Franchise Auction on its own.
+              </p>
+              <p className="hint">
+                The estimate counts each email once across events. Confirm
+                repeat-entry charges with the <a href="#contact">organisers</a>.
+              </p>
+            </details>
             <p role="status" className="selection-help">
-              {selected.length
-                ? selected.map((i) => events[i].activity).join(" + ") +
-                  " selected. Uncheck to change."
-                : "Choose at least one event to continue."}
+              {selected.length > 0 &&
+                selected.map((i) => events[i].activity).join(" + ") +
+                  " selected. Uncheck to change."}
             </p>
             <div role="group" aria-label="Events" className="event-options">
               {groups.map((group) => (

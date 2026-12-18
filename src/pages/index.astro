@@ -3,7 +3,6 @@ import { advertisedFeeINRPerParticipant as fee } from "../../events.json";
 import EventGuide from "../EventGuide.astro";
 import StaggeredText from "../bits/staggered-text";
 import Site from "../layouts/Site.astro";
-import "../campus.css";
 import Gallery from "../bits/gallery-2";
 import {
   ArrowUpRight,
@@ -11,8 +10,6 @@ import {
   CalendarDays,
   MapPin,
   Ticket,
-  Sun,
-  Moon,
 } from "@lucide/astro";
 const schedule = [
   ["08:30 AM", "Registration & ID collection", "Auditorium foyer"],
@@ -38,29 +35,6 @@ const schedule = [
 ---
 
 <Site>
-  <button
-    class="theme-key"
-    type="button"
-    aria-label="Light theme"
-    aria-pressed="false"
-    hidden
-  >
-    <Sun size={19} />
-    <Moon size={19} />
-    <svg
-      width="24"
-      height="16"
-      viewBox="0 0 30 16"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      aria-hidden="true"
-    >
-      <path opacity=".22" d="M3.5 2.5l5.5 5.5-5.5 5.5" />
-      <path opacity=".48" d="M12 2.5l5.5 5.5-5.5 5.5" />
-      <path d="M20.5 2.5l5.5 5.5-5.5 5.5" />
-    </svg>
-  </button>
   <section class="hero">
     <div class="hero-photo">
       <div class="exposure" aria-hidden="true"></div>
@@ -116,12 +90,20 @@ const schedule = [
       <img src="/gate-day.webp" loading="lazy" alt="" />{" "}
       <StaggeredText external as="span" text="Bishop Heber." />{" "}
       <em>
-        <StaggeredText external as="span" text="Build a prototype, pitch an idea or" />{" "}
+        <StaggeredText
+          external
+          as="span"
+          text="Build a prototype, pitch an idea or"
+        />{" "}
         <img src="/events/8.jpg" alt="" />{" "}
         <StaggeredText external as="span" text="follow the clues." />
       </em>
     </h2>
-    <StaggeredText external as="p" text="The PG Department of Data Science hosts this state-level symposium. Your pass includes an ID, lunch, refreshments and a participation certificate." />
+    <StaggeredText
+      external
+      as="p"
+      text="The PG Department of Data Science hosts this state-level symposium. Your pass includes an ID, lunch, refreshments and a participation certificate."
+    />
     <div class="info">
       <div>
         <CalendarDays />
@@ -167,7 +149,11 @@ const schedule = [
     <div class="reveal">
       <p class="eyebrow">19 January 2027 · IST</p>
       <StaggeredText external as="h2" text="Schedule" />
-      <StaggeredText external as="p" text="Check in from 8:30 AM at the Multipurpose Auditorium foyer, Bishop Heber College, Puthur, Tiruchirappalli 620017." />
+      <StaggeredText
+        external
+        as="p"
+        text="Check in from 8:30 AM at the Multipurpose Auditorium foyer, Bishop Heber College, Puthur, Tiruchirappalli 620017."
+      />
       <p>
         <a
           class="textlink"
@@ -180,7 +166,11 @@ const schedule = [
           Contact organisers
         </a>
       </p>
-      <StaggeredText external as="p" text="CS Lab 3 and the auditorium have overlapping bookings in the listings. Confirm rooms with the event coordinators." />
+      <StaggeredText
+        external
+        as="p"
+        text="CS Lab 3 and the auditorium have overlapping bookings in the listings. Confirm rooms with the event coordinators."
+      />
       <a class="btn" href="/register">
         Register <ArrowUpRight />
       </a>
@@ -203,7 +193,10 @@ const schedule = [
     </div>
     <div class="invitation">
       <h2 id="farewell">
-        <StaggeredText external as="span" text="See you" /> <em><StaggeredText external as="span" text="at Heber." /></em>
+        <StaggeredText external as="span" text="See you" />{" "}
+        <em>
+          <StaggeredText external as="span" text="at Heber." />
+        </em>
       </h2>
       <p>19 January 2027 · Tiruchirappalli</p>
       <div class="hero-actions">
