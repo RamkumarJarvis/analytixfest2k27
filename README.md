@@ -12,13 +12,13 @@ Before opening public registration, verify organiser approval of the fee calcula
 
 ## Design references
 
-Bishop Heber College supplied the visual reference, crest and campus photograph (https://bhc.edu.in/bhc-logo.png and https://bhc.edu.in/assets/home/fallback_vedio.jpg). Event facts are from https://analytixfest2k27.vercel.app/. The hero is an AI-generated illustration of student life. It does not document an actual festival. The local event photographs use the Unsplash image IDs in art/photos.txt in event order, from https://images.unsplash.com/photo-{id}. They illustrate activities.
+Bishop Heber College supplied the visual reference, crest and campus photograph (https://bhc.edu.in/bhc-logo.png and https://bhc.edu.in/assets/home/fallback_vedio.jpg). Event facts are from https://analytixfest2k27.vercel.app/. The day and dusk entrance images are AI adaptations of [BishopCllg2.jpg by Vishal ruv](https://commons.wikimedia.org/wiki/File:BishopCllg2.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with altered framing, lighting and surroundings. The local event photographs use the Unsplash image IDs in art/photos.txt in event order, from https://images.unsplash.com/photo-{id}. They illustrate activities.
 
-The Softfocus template (https://rbp-softfocus-template.vercel.app/#studio) informed the photo treatment and the competition filmstrip. The implementation adapts licensed React Bits Pro Navigation 15, Gallery 2 and Footer 2 with Staggered Text, 3D Letter Swap and Pond Image. Keep licensed source private. The registry key is not required at runtime. Astro handles page transitions, GSAP handles scroll reveals and Lenis handles scrolling. Pond Image uses Three.js and hydrates only when its section becomes visible.
+The supplied Softfocus Astro template provides the pointer flow renderer, notched shapes, navigation blur bands and showcase poses. The implementation adapts licensed React Bits Pro Navigation 2, Gallery 2 and Footer 8. Keep licensed source private. The registry key is not required at runtime. The initial exposure effect runs independently of Astro page transitions. WebGL responds to mouse and passive touch input, throttles idle movement and pauses offscreen. Touch devices without WebGL use a CSS light effect. Reduced motion keeps the still image.
 
 Run node mobile.mjs with Chrome installed for reduced-motion mobile menu and gallery checks. npm audit reports moderate findings through Astro’s SVG optimisation dependency css-what. The project uses local assets. Recheck before deployment and use compatible patched dependencies as they become available.
 
-The footer panorama is a still at 00:38 from the [college introduction](https://bhc.edu.in/assets/home/bhc_intro_new.webm). The native system cursor is used throughout.
+The archived campus panorama is a still at 00:38 from the [college introduction](https://bhc.edu.in/assets/home/bhc_intro_new.webm). The native system cursor is used throughout.
 
 ## Registration interface
 
@@ -26,4 +26,8 @@ The three-step registration flow adapts React Bits Pro Wizard 4 and Forms 14. Th
 
 After building, run `sh tests/registration.sh` for a local simulated payment, duplicate email and team-size test. It uses Chrome, a temporary SQLite directory and port 4578. It does not charge a card or verify a real merchant account.
 
-The events section uses React Bits Pro Parallax Carousel with snap navigation and a static image fallback. Its centre index drives the details and registration link. The shadcn registry reads REACTBITS_LICENSE_KEY from the environment for future installs.
+The events section uses the React Bits Pro Click Stack. The front card drives the details and registration link. The shadcn registry reads REACTBITS_LICENSE_KEY from the environment for future installs.
+
+## Homepage scrolling
+
+GSAP drives Lenis wheel smoothing and scroll-linked focus on the homepage. Touch, keyboard, fragment links and the registration form use native scrolling. Reduced motion disables smoothing, the renderer and animated transitions. With the development server running, use `node tests/motion.mjs` for layout and animation checks, `node tests/sections.mjs` for scrolling and `node tests/carousel.mjs` for drag and no-WebGL coverage. Run `node tests/guide.mjs` to check all nine listings, registration validation and review without submitting an entry.

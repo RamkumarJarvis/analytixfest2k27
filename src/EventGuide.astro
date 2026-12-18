@@ -1,0 +1,106 @@
+---
+import { groups, programme, selectionGuide } from "./programme";
+import StaggeredText from "./bits/staggered-text";
+import { ArrowUpRight, Plus, Clock, MapPin, Users } from "@lucide/astro";
+---
+
+<section
+  class="wrap guide"
+  id="events"
+  tabindex="-1"
+  aria-labelledby="guide-title"
+>
+  <div class="guide-head">
+    <div>
+      <h2 id="guide-title">
+        <StaggeredText external as="span" text="Explore" /> <em><StaggeredText external as="span" text="events." /></em>
+      </h2>
+      <nav aria-label="Browse competitions">
+        {groups.map((group) => (
+          <a href={"#" + group.toLowerCase()}>{group}</a>
+        ))}
+        <a href="#studio">Photo carousel</a>
+      </nav>
+    </div>
+    <div class="guide-choice">
+      <StaggeredText external as="p" text="Enter one event or pair a technical event with a non-technical one." />
+      <details>
+        <summary>Which events can I combine?</summary>
+        <p>{selectionGuide}</p>
+      </details>
+    </div>
+  </div>
+  {groups.map((group) => (
+    <section id={group.toLowerCase()} tabindex="-1" class="event-group">
+      <StaggeredText external as="h3" text={group} />
+      <div class="competitions">
+        {programme
+          .filter((e) => e.group === group)
+          .map((e) => (
+            <article class="competition" id={"event-" + e.id}>
+              <div class="listing">
+                <div class="print">
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={"/events/" + e.id + ".jpg"}
+                    alt=""
+                  />
+                </div>
+                <div>
+                  <StaggeredText external as="h4" text={e.activity} />
+                  <StaggeredText external as="p" text={e.purpose} />
+                </div>
+                <div class="logistics">
+                  <p>
+                    <Users size={16} />
+                    {e.team}
+                  </p>
+                  <p>
+                    <Clock size={16} />
+                    {e.time} IST
+                  </p>
+                  <p>
+                    <MapPin size={16} />
+                    {e.venue}
+                  </p>
+                </div>
+                <a
+                  href={"/register?event=" + e.id}
+                  aria-label={"Register for " + e.activity}
+                >
+                  Register <ArrowUpRight size={16} />
+                </a>
+              </div>
+              <details>
+                <summary>
+                  <Plus size={16} />
+                  Rules &amp; contacts
+                  {e.notice && (
+                    <span class="caution">
+                      {e.id === 0 ? "Confirm time" : "Confirm room"}
+                    </span>
+                  )}
+                  <span class="sr-only"> for {e.activity}</span>
+                </summary>
+                {e.notice && <p class="notice">{e.notice}</p>}
+                <p>{e.summary}</p>
+                <div class="calls">
+                  {e.coordinators.map((c) => (
+                    <a href={"tel:" + c.phone.replaceAll(" ", "")}>
+                      {c.name} · {c.phone}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            </article>
+          ))}
+      </div>
+    </section>
+  ))}
+  <p class="guide-note">
+    These are the published event summaries. Ask the{" "}
+    <a href="#contact">organisers</a> about final rules, eligibility, available
+    places and the registration deadline before making travel plans.
+  </p>
+</section>

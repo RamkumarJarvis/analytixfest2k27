@@ -1,6 +1,20 @@
 import { Minus, Plus } from "lucide-react";
 import { events } from "../../events.json";
-export function CollegeFields() {
+import { programme } from "../programme";
+type Feedback = { invalid: string; error: string };
+function feedback(field: string, invalid: string) {
+  return field === invalid
+    ? { "aria-invalid": true, "aria-describedby": "field-error" }
+    : {};
+}
+function Problem({ error }: { error: string }) {
+  return (
+    <span role="alert" id="field-error">
+      {error}
+    </span>
+  );
+}
+export function CollegeFields({ invalid, error }: Feedback) {
   return (
     <fieldset className="fields">
       <legend>College &amp; team contact</legend>
@@ -8,17 +22,20 @@ export function CollegeFields() {
         College name
         <input
           name="college"
+          {...feedback("college", invalid)}
           required
           autoComplete="organization"
           minLength={2}
           maxLength={150}
           placeholder="Your college"
         />
+        {invalid === "college" && <Problem error={error} />}
       </label>
       <label>
-        Mobile number
+        Mobile number (10 digits)
         <input
           name="phone"
+          {...feedback("phone", invalid)}
           required
           type="tel"
           autoComplete="tel-national"
@@ -26,6 +43,7 @@ export function CollegeFields() {
           pattern="[0-9]{10}"
           placeholder="10-digit mobile number"
         />
+        {invalid === "phone" && <Problem error={error} />}
       </label>
     </fieldset>
   );
@@ -34,7 +52,9 @@ export function TeamForm({
   id,
   n,
   change,
-}: {
+  invalid,
+  error,
+}: Feedback & {
   id: number;
   n: number;
   change: (delta: number) => void;
@@ -73,8 +93,9 @@ export function TeamForm({
         </div>
       </div>
       <p>
-        {event.time} · {event.venue}
+        {programme[id].team} · {event.time} IST · {event.venue}
       </p>
+      {event.notice && <p className="notice">{event.notice}</p>}
       {Array.from({ length: event.maximum }, (_, j) => (
         <fieldset className="fields" key={j} hidden={j >= n} disabled={j >= n}>
           <legend>Participant {j + 1}</legend>
@@ -85,9 +106,11 @@ export function TeamForm({
               minLength={2}
               maxLength={100}
               name={id + "name" + j}
+              {...feedback(id + "name" + j, invalid)}
               autoComplete="off"
               placeholder="Full name"
             />
+            {invalid === id + "name" + j && <Problem error={error} />}
           </label>
           <label>
             Email address
@@ -96,9 +119,11 @@ export function TeamForm({
               type="email"
               maxLength={150}
               name={id + "email" + j}
+              {...feedback(id + "email" + j, invalid)}
               autoComplete="off"
               placeholder="name@example.com"
             />
+            {invalid === id + "email" + j && <Problem error={error} />}
           </label>
         </fieldset>
       ))}

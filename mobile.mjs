@@ -13,7 +13,8 @@ try {
   await p.goto("http://localhost:4321");
   await p.waitForTimeout(1100);
   await p.getByLabel("Open menu").tap();
-  await p.locator("aside a").nth(1).tap();
+  await p.locator("#festival-links a").nth(1).tap();
+  await p.locator('.guide a[href="#studio"]').tap();
   await p.waitForTimeout(1500);
   console.log(await p.evaluate(() => scrollY));
   await p.screenshot({ path: "/tmp/mgallery.png" });

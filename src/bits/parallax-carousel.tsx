@@ -43,6 +43,7 @@ export interface ParallaxCarouselProps {
 }
 
 export interface ParallaxCarouselRef {
+  step: (direction: number) => void;
   scrollToIndex: (index: number) => void;
   reset: () => void;
 }
@@ -71,6 +72,7 @@ interface Settings {
 
 interface Controller {
   sync: () => void;
+  step: (direction: number) => void;
   scrollToIndex: (index: number) => void;
   reset: () => void;
   destroy: () => void;
@@ -515,11 +517,14 @@ function createController(
       const scaleX = 1 / spanX;
       const scaleY = 1 / spanY;
       gl.uniform2f(uniform.uCenter, (width / 2 + offset) * dpr, (height / 2) * dpr);
-      gl.uniform2f(uniform.uSize, planeW * dpr, planeH * dpr);
+      // Give adjacent photos a little depth as they slide out of focus.
+      const distance = Math.min(1, Math.abs(offset)/stride);
+      const depth = settings.reduced ? 1 : 1 - .075 * distance * distance;
+      gl.uniform2f(uniform.uSize, planeW * dpr, planeH * depth * dpr);
       gl.uniform2f(uniform.uExtent, (planeW / 2) * dpr + ringGap + 4, (planeH / 2) * dpr + ringGap + 4);
       gl.uniform4f(uniform.uWindow, 0.5 - (0.5 + shiftX) * scaleX, 0.5 - (0.5 + shiftY) * scaleY, scaleX, scaleY);
       gl.uniform1f(uniform.uRadius, radius * dpr);
-      gl.uniform1f(uniform.uImage, slide.texture ? slide.shown : 0);
+      gl.uniform1f(uniform.uImage, slide.texture ? slide.shown * (1 - .24 * distance * distance) : 0);
       const ringAmount = i === center ? ring : 0;
       gl.uniform4f(uniform.uRing, ink[0] * ringAmount, ink[1] * ringAmount, ink[2] * ringAmount, ringAmount);
       gl.bindTexture(gl.TEXTURE_2D, slide.texture ?? blank);
@@ -554,7 +559,9 @@ function createController(
     const settings = settingsRef.current;
     velocity = speed;
     if (settings.snap && count() > 0) {
-      springTo(Math.round((pos + speed * glideTime()) / stride) * stride, true);
+      // A quick flick advances by one photo, even on a narrow phone.
+      const projected = target + clamp(speed * glideTime(), -stride * .55, stride * .55);
+      springTo(Math.round(projected / stride) * stride, true);
       return;
     }
     if (settings.reduced) {
@@ -803,9 +810,15 @@ function createController(
     if (!dragging) {
       const threshold = event.pointerType === "mouse" ? 3 : 6;
       if (Math.hypot(event.clientX - pressX, event.clientY - pressY) < threshold) return;
+      // Let a vertical gesture pass to the document before capturing a swipe.
+      if (Math.abs(event.clientY - pressY) >= Math.abs(event.clientX - pressX)) {
+        pointerId = -1;
+        if (mode === "drag") release(0);
+        return;
+      }
       dragging = true;
       mode = "drag";
-      originX = event.clientX;
+      originX = pressX;
       originRaw = rawPos(pos);
       target = pos;
       velocity = 0;
@@ -971,7 +984,7 @@ function createController(
   root.addEventListener("lostpointercapture", onLost);
   root.addEventListener("pointerenter", onEnter);
   root.addEventListener("pointerleave", onLeave);
-  root.addEventListener("wheel", onWheel, { passive: false });
+  if (settingsRef.current.wheelSensitivity > 0) root.addEventListener("wheel", onWheel, { passive: false });
   root.addEventListener("keydown", onKey);
   root.addEventListener("focus", onFocus);
   root.addEventListener("blur", onBlur);
@@ -1014,6 +1027,7 @@ function createController(
       measure();
       wake();
     },
+    step,
     scrollToIndex,
     reset: () => {
       win.clearTimeout(wheelTimer);
@@ -1144,6 +1158,7 @@ const ParallaxCarousel = forwardRef<ParallaxCarouselRef, ParallaxCarouselProps>(
     useImperativeHandle(
       ref,
       () => ({
+        step: (direction: number) => controllerRef.current?.step(direction),
         scrollToIndex: (index: number) => controllerRef.current?.scrollToIndex(index),
         reset: () => controllerRef.current?.reset(),
       }),

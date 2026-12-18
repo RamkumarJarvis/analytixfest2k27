@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="670" viewBox="0 0 720 335">
+  <defs>
+    <radialGradient id="pool"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+  </defs>
+  <rect width="720" height="335"/>
+  <g fill="url(#pool)" style="mix-blend-mode:screen">
+    <ellipse cx="402" cy="171" rx="108" ry="24" transform="rotate(9 402 171)"/>
+    <ellipse cx="283" cy="264" rx="50" ry="65"/>
+    <ellipse cx="572" cy="213" rx="52" ry="29"/>
+    <ellipse cx="506" cy="304" rx="305" ry="25" transform="rotate(-3 506 304)"/>
+  </g>
+</svg>

@@ -18,6 +18,7 @@ try {
       );
     await overflow();
     await p.locator(".explore").click();
+    await p.locator('.guide a[href="#studio"]').click();
     await p.waitForTimeout(1250);
     assert(await p.evaluate(() => scrollY > 450));
     assert.equal(await p.locator(".festival .event-marker").count(), 9);
@@ -31,10 +32,11 @@ try {
     await p.waitForURL("**/register?event=1");
     await p.waitForTimeout(550);
     await overflow();
-    const choices = p.locator(".choice input");
-    assert(await choices.nth(1).isChecked());
-    assert(await choices.nth(0).isDisabled());
-    await choices.nth(6).check();
+    assert(
+      await p.getByLabel("Paper Presentation", { exact: true }).isChecked(),
+    );
+    assert(await p.getByLabel("Buildathon", { exact: true }).isDisabled());
+    await p.getByLabel("Corporate Walk", { exact: true }).check();
     await p.getByRole("button", { name: "Continue", exact: true }).click();
     await p.fill("[name=college]", "BHC");
     await p.fill("[name=phone]", "9000000000");

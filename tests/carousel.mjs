@@ -13,11 +13,11 @@ for (const fallback of [false, true]) {
       if (m.type() === "error") console.log(m.text().slice(-250));
     });
     await p.goto("http://localhost:4321/");
-    const stage = p.locator(".event-stage");
+    const stage = p.locator(".studio-stack");
     await stage.scrollIntoViewIfNeeded();
     await p.waitForTimeout(1300);
     if (fallback) {
-      await p.waitForSelector(".event-static");
+      await p.waitForSelector(".studio-stack");
       await p.getByLabel("Next event").click();
     } else {
       const { x, y, width, height } = await stage.boundingBox();
@@ -33,7 +33,7 @@ for (const fallback of [false, true]) {
       await p.locator(".event-copy h3").innerText(),
       "Paper Presentation",
     );
-    console.log(fallback ? "Fallback passed" : "Drag passed");
+    console.log(fallback ? "Without WebGL passed" : "Drag passed");
   } finally {
     await b.close();
   }

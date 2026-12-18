@@ -19,6 +19,8 @@ export interface StaggeredTextHandle {
 
 export interface StaggeredTextProps {
   text: string;
+  /** Render readable segments for an Astro page with a shared animation timeline. */
+  external?: boolean;
   className?: string;
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "p" | "span";
 
@@ -94,6 +96,7 @@ const StaggeredText = forwardRef<StaggeredTextHandle, StaggeredTextProps>(
   (
     {
       text,
+      external = false,
       className = "",
       as = "p",
       segmentBy = "words",
@@ -123,7 +126,7 @@ const StaggeredText = forwardRef<StaggeredTextHandle, StaggeredTextProps>(
       useState<boolean>(false);
 
     useEffect(() => {
-      if (!respectReducedMotion) return;
+      if (!respectReducedMotion || external) return;
 
       const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
       setPrefersReducedMotion(mediaQuery.matches);
@@ -134,7 +137,7 @@ const StaggeredText = forwardRef<StaggeredTextHandle, StaggeredTextProps>(
 
       mediaQuery.addEventListener("change", handleChange);
       return () => mediaQuery.removeEventListener("change", handleChange);
-    }, [respectReducedMotion]);
+    }, [respectReducedMotion, external]);
 
     useImperativeHandle(ref, () => ({
       replay: () => {
@@ -150,7 +153,7 @@ const StaggeredText = forwardRef<StaggeredTextHandle, StaggeredTextProps>(
     }));
 
     useEffect(() => {
-      if (!rootRef.current) return;
+      if (external || !rootRef.current) return;
 
       const observer = new IntersectionObserver(
         ([entry]) => {
@@ -170,7 +173,7 @@ const StaggeredText = forwardRef<StaggeredTextHandle, StaggeredTextProps>(
       observer.observe(rootRef.current);
 
       return () => observer.disconnect();
-    }, [threshold, rootMargin, exitOnScrollOut, hasEnteredView]);
+    }, [external, threshold, rootMargin, exitOnScrollOut, hasEnteredView]);
 
     const defaultFrom = useMemo<MotionStyle>(() => {
       const base: MotionStyle = {
@@ -268,6 +271,33 @@ const StaggeredText = forwardRef<StaggeredTextHandle, StaggeredTextProps>(
     }, [text, segmentBy, separator]);
 
     if (!text) return null;
+
+    if (external) {
+      const Tag = as;
+      return (
+        <Tag className={`staggered-text ${className}`}>
+          {rowsSegments.map((row, i) => (
+            <React.Fragment key={i}>
+              {i > 0 && <br />}
+              {row.map((segment, j) => (
+                <React.Fragment key={j}>
+                  {j > 0 && segmentBy === "words" && " "}
+                  <span
+                    style={
+                      segmentBy === "chars"
+                        ? ({ "--letter": j } as React.CSSProperties)
+                        : undefined
+                    }
+                  >
+                    {segment}
+                  </span>
+                </React.Fragment>
+              ))}
+            </React.Fragment>
+          ))}
+        </Tag>
+      );
+    }
 
     const animateKeyframes = buildKeyframes(fromSnapshot, toSnapshots);
 

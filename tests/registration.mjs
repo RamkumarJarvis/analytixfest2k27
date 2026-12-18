@@ -27,7 +27,8 @@ try {
   await p.fill('[name="1name1"]', "Another Student");
   await p.fill('[name="1email1"]', "test@example.org");
   await p.click(".next");
-  await p.waitForSelector("#roster-error");
+  await p.waitForSelector("#field-error");
+  assert.match(await p.innerText("#field-error"), /already on this team/);
   await p.getByLabel("Remove one Paper Presentation").click();
   await p.click(".next");
   await p.waitForSelector("#review");

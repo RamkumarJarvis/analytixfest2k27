@@ -16,6 +16,7 @@ import {
   advertisedFeeINRPerParticipant as fee,
 } from "../../events.json";
 import { price, type Entry } from "../registration";
+import { groups, programme, selectionGuide } from "../programme";
 import { TeamForm, CollegeFields } from "./forms-14";
 import Checkout from "../Checkout";
 const cx = (...c: (string | false | null | undefined)[]) =>
@@ -109,12 +110,20 @@ export default function Wizard4({
   const [entry, setEntry] = useState<Entry | null>(null);
   const [emails, setEmails] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
+  const [invalid, setInvalid] = useState("");
+  function report(field: HTMLInputElement, message: string) {
+    setInvalid(field.name);
+    setError(message);
+    field.focus({ preventScroll: true });
+    requestAnimationFrame(() => field.scrollIntoView({ block: "center" }));
+  }
   const [locked, setLocked] = useState(false);
   const [paid, setPaid] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   function move(next: number) {
     setStep(next);
     setError("");
+    setInvalid("");
     requestAnimationFrame(() => {
       heading.current?.focus({ preventScroll: true });
       heading.current?.scrollIntoView({ block: "start" });
@@ -139,6 +148,51 @@ export default function Wizard4({
       return;
     }
     if (step !== 1) return;
+    const form = e.currentTarget;
+    const participants = new Map<string, string>();
+    const teamEmails = new Set<string>();
+    for (const field of form.querySelectorAll<HTMLInputElement>(
+      "input[required]:enabled",
+    )) {
+      const value = field.value.trim();
+      const label =
+        field.labels?.[0]?.firstChild?.textContent?.trim() || "This field";
+      if (!value) return report(field, label + " is required.");
+      if (field.type === "tel" && !field.validity.valid)
+        return report(
+          field,
+          "Enter 10 digits without a country code or spaces.",
+        );
+      if (field.minLength === 2 && value.length < 2)
+        return report(field, label + " must contain at least two characters.");
+      if (field.type !== "email") continue;
+      const email = value.toLowerCase();
+      if (!field.validity.valid || !/^\S+@[^@\s]+\.\S+$/.test(email))
+        return report(
+          field,
+          "Enter a complete email address, such as name@example.org.",
+        );
+      const name = (
+        form.elements.namedItem(
+          field.name.replace("email", "name"),
+        ) as HTMLInputElement
+      ).value
+        .trim()
+        .toLowerCase();
+      const teamKey = field.name.split("email")[0] + ":" + email;
+      if (teamEmails.has(teamKey))
+        return report(
+          field,
+          "This email is already on this team. Enter a different email for each person.",
+        );
+      if (participants.has(email) && participants.get(email) !== name)
+        return report(
+          field,
+          "This email appears on the other team. Use the same name for a returning participant or correct the email.",
+        );
+      teamEmails.add(teamKey);
+      participants.set(email, name);
+    }
     const data = new FormData(e.currentTarget);
     const field = (k: string) => String(data.get(k) ?? "").trim();
     const draft = {
@@ -186,87 +240,126 @@ export default function Wizard4({
       <div className="reg-layout" hidden={paid}>
         <form
           id="entry"
+          noValidate
           onSubmit={next}
           onInput={(e) => {
             const input = e.target as HTMLInputElement;
             if (input.type === "email")
               setEmails((prev) => ({ ...prev, [input.name]: input.value }));
             setError("");
+            setInvalid("");
           }}
         >
+          <p className="step-count" aria-live="polite">
+            Step {step + 1} of 3
+          </p>
           <h2 ref={heading} tabIndex={-1}>
             {["Choose your events", "Team details", "Review your entry"][step]}
           </h2>
           <section hidden={step !== 0}>
-            <p className="hint">
-              Pair one technical event with one non-technical event, or choose a
-              standalone event on its own.
+            <p className="hint">{selectionGuide}</p>
+            <p className="hint cost-note">
+              ₹{fee} per participant. This form counts a shared email once
+              across events. Confirm repeat-entry charges with the{" "}
+              <a href="#contact">organisers</a>.
+            </p>
+            <p role="status" className="selection-help">
+              {selected.length
+                ? selected.map((i) => events[i].activity).join(" + ") +
+                  " selected. Uncheck to change."
+                : "Choose at least one event to continue."}
             </p>
             <div role="group" aria-label="Events" className="event-options">
-              {events.map((event, i) => {
-                const on = selected.includes(i);
-                const conflict = selected.find(
-                  (j) =>
-                    events[j].standalone ||
-                    event.standalone ||
-                    events[j].category === event.category,
-                );
-                const disabled = !on && conflict !== undefined;
-                return (
-                  <label
-                    key={i}
-                    className={cx("choice", on && "picked")}
-                    title={
-                      disabled
-                        ? "Deselect " +
-                          events[conflict!].activity +
-                          " to choose this event"
-                        : undefined
-                    }
-                  >
-                    <img src={"/events/" + i + ".jpg"} alt="" />
-                    <span className="choice-text">
-                      <b>{event.activity}</b>
-                      <small>
-                        {event.standalone
-                          ? "Standalone"
-                          : event.category === "TECHNICAL"
-                            ? "Technical"
-                            : "Non-technical"}
-                        <i />
-                        <Users size={13} />
-                        {event.minimum}
-                        {event.maximum !== event.minimum
-                          ? "–" + event.maximum
-                          : ""}
-                      </small>
-                    </span>
-                    <span className="box">
-                      <input
-                        aria-label={event.activity}
-                        type="checkbox"
-                        checked={on}
-                        disabled={disabled}
-                        onChange={() => toggle(i)}
-                      />
-                      <Check size={14} aria-hidden />
-                    </span>
-                  </label>
-                );
-              })}
+              {groups.map((group) => (
+                <fieldset key={group} className="choice-group">
+                  <legend>{group}</legend>
+                  {programme
+                    .filter((event) => event.group === group)
+                    .map((event) => {
+                      const i = event.id;
+                      const on = selected.includes(i);
+                      const conflict = selected.find(
+                        (j) =>
+                          events[j].standalone ||
+                          event.standalone ||
+                          events[j].category === event.category,
+                      );
+                      const disabled = !on && conflict !== undefined;
+                      const reason = disabled
+                        ? event.standalone
+                          ? "Clear your selection to enter this event alone."
+                          : events[conflict!].standalone
+                            ? events[conflict!].activity +
+                              " must be entered alone."
+                            : "Remove " +
+                              events[conflict!].activity +
+                              " to switch " +
+                              group.toLowerCase() +
+                              " events."
+                        : "";
+                      return (
+                        <div className="option" key={i}>
+                          <label className={cx("choice", on && "picked")}>
+                            <img
+                              loading="lazy"
+                              src={"/events/" + i + ".jpg"}
+                              alt=""
+                            />
+                            <span className="choice-text">
+                              <b>{event.activity}</b>
+                              <small id={"facts-" + i}>
+                                {event.team} · {event.time} IST
+                              </small>
+                              {disabled && (
+                                <small id={"reason-" + i} className="reason">
+                                  {reason}
+                                </small>
+                              )}
+                            </span>
+                            <span className="box">
+                              <input
+                                aria-label={event.activity}
+                                aria-describedby={
+                                  "facts-" +
+                                  i +
+                                  (disabled ? " reason-" + i : "")
+                                }
+                                type="checkbox"
+                                checked={on}
+                                disabled={disabled}
+                                onChange={() => toggle(i)}
+                              />
+                              <Check size={14} aria-hidden />
+                            </span>
+                          </label>
+                          <details>
+                            <summary>
+                              Event details
+                              <span className="sr-only">
+                                {" "}
+                                for {event.activity}
+                              </span>
+                            </summary>
+                            <p>{event.venue}</p>
+                            {event.notice && (
+                              <p className="notice">{event.notice}</p>
+                            )}
+                            <p>{event.summary}</p>
+                          </details>
+                        </div>
+                      );
+                    })}
+                </fieldset>
+              ))}
             </div>
-            {selected.length > 0 && (
-              <p className="hint selection-help">
-                Deselect an event to unlock other choices.
-              </p>
-            )}
           </section>
           <fieldset hidden={step !== 1} disabled={step !== 1}>
             <p className="hint">
-              Enter a contact number for your group. Use the same name and email
-              across events to count a participant only once.
+              All fields are required. Enter a contact number for your group.
+              Use the same name and email across events to count a participant
+              only once.
             </p>
-            <CollegeFields />
+            <CollegeFields invalid={invalid} error={error} />
             {events.map((event, i) => (
               <fieldset
                 key={i}
@@ -274,6 +367,8 @@ export default function Wizard4({
                 disabled={!selected.includes(i)}
               >
                 <TeamForm
+                  invalid={invalid}
+                  error={error}
                   id={i}
                   n={sizes[i]}
                   change={(delta) => {
@@ -281,11 +376,12 @@ export default function Wizard4({
                       prev.map((v, k) => (k === i ? v + delta : v)),
                     );
                     setError("");
+                    setInvalid("");
                   }}
                 />
               </fieldset>
             ))}
-            {error && (
+            {error && !invalid && (
               <p role="alert" id="roster-error">
                 {error}
               </p>
@@ -293,6 +389,13 @@ export default function Wizard4({
           </fieldset>
           {step === 2 && entry && (
             <section id="review">
+              <p className="hint">
+                {locked
+                  ? "Check payment status below before retrying."
+                  : ready
+                    ? "Check each roster and the total before opening Razorpay. Payment must be verified to confirm registration."
+                    : "Preview only. No entry has been submitted and no payment has been taken."}
+              </p>
               <div className="review-group">
                 <h3>{entry.college}</h3>
                 <p>{entry.phone}</p>
@@ -301,8 +404,11 @@ export default function Wizard4({
                 <div key={id} className="review-group">
                   <h3>{events[id].activity}</h3>
                   <p>
-                    {events[id].time} · {events[id].venue}
+                    {events[id].time} IST · {events[id].venue}
                   </p>
+                  {events[id].notice && (
+                    <p className="notice">{events[id].notice}</p>
+                  )}
                   {people.map((p) => (
                     <div key={p.email} className="person">
                       <strong>{p.name}</strong>
@@ -312,9 +418,17 @@ export default function Wizard4({
                 </div>
               ))}
               <div className="person">
-                <b>Total fee</b>
+                <b>
+                  ₹{fee} × {count} unique{" "}
+                  {count === 1 ? "participant" : "participants"}
+                </b>
                 <b>₹{amount}</b>
               </div>
+              <p className="hint">
+                Total based on distinct email addresses.{" "}
+                {entry.teams.length > 1 &&
+                  "Confirm the fee for shared participants with the organisers."}
+              </p>
             </section>
           )}
           {!locked && step > 0 && (
@@ -332,7 +446,7 @@ export default function Wizard4({
         <aside className="pass" aria-label="Registration summary">
           <div className="pass-panel">
             <div className="pass-cover">
-              <img alt="" src="/students.webp" />
+              <img alt="" src="/night.webp" />
               <span>
                 AnalytixFest <em>2K27</em>
               </span>
@@ -371,8 +485,12 @@ export default function Wizard4({
                   <strong>₹{amount}</strong>
                 </div>
                 <small>
-                  {step === 0 ? "Based on minimum team sizes. " : ""}Includes ID
-                  pass, lunch and refreshments.
+                  {step === 0
+                    ? "Estimate based on selected team sizes. "
+                    : step === 1
+                      ? "Estimate until all emails are entered. "
+                      : "Each email is counted once. "}
+                  Includes ID pass, lunch and refreshments.
                 </small>
               </div>
               {!ready && step === 2 && (
@@ -386,8 +504,7 @@ export default function Wizard4({
           {step < 2 && (
             <div className="next-row">
               <span>
-                <small>{step === 0 ? "Estimated fee" : "Team fee"}</small>₹
-                {amount}
+                <small>Estimate</small>₹{amount}
               </span>
               <button
                 form="entry"

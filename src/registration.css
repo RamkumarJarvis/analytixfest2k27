@@ -575,3 +575,290 @@
     display: none;
   }
 }
+
+/* Carry the festival's type and colour into the working form. */
+.registration-page .registration {
+  --edge: #343942;
+  padding-top: 120px;
+  max-width: 1280px;
+}
+.registration-page .registration :is(h1, h2, h3) {
+  font-weight: 600;
+}
+.registration-page .registration h2 {
+  scroll-margin-top: 142px;
+}
+.registration-page .reg-heading {
+  gap: 18px;
+}
+.registration-page .progress li > span:first-child > span {
+  color: #c8ceda;
+}
+.registration-page .progress li > span:first-child > span:first-child {
+  background: #14161b;
+  border-color: #646d7c;
+}
+.registration-page .progress li > span[aria-current] > span:first-child {
+  background: white;
+  color: #11151b;
+}
+.registration-page .progress li > span[aria-current] > span:last-child {
+  color: white;
+}
+.registration-page .progress li > span:nth-child(2) {
+  background: #494e5b;
+}
+.registration-page .preview-note,
+.registration-page .closed {
+  background: #26221e;
+  color: #f4d8b3;
+}
+.step-count {
+  font-size: 14px;
+  color: #bac7df;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.registration-page
+  :is(
+    .hint,
+    .roster p,
+    .review-group p,
+    .person span,
+    .pass-body p,
+    .pass-body small,
+    .picks > span,
+    .choice small
+  ) {
+  color: #bdc4d1;
+}
+.registration-page .hint {
+  max-width: 72ch;
+  font-size: 16px;
+}
+.cost-note {
+  margin-top: 12px;
+}
+.cost-note a {
+  min-height: 0;
+}
+.selection-help {
+  font-size: 15px;
+  font-weight: 600;
+  color: #dce8ff;
+}
+.registration-page .event-options {
+  display: block;
+}
+.choice-group {
+  min-width: 0;
+  margin-top: 32px;
+}
+.choice-group legend {
+  font-size: 23px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  padding-bottom: 10px;
+}
+.option {
+  border-top: 1px solid var(--edge);
+  padding: 9px 0;
+}
+.registration-page .choice {
+  padding: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 12px;
+}
+.registration-page .choice:hover:not(:has(:disabled)),
+.registration-page .choice:focus-within {
+  border-color: #95aad0;
+}
+.registration-page .choice.picked {
+  background: #1b2739;
+  border-color: #8fafe7;
+  box-shadow: none;
+}
+.registration-page .choice:has(:disabled) {
+  color: #c5cbd5;
+}
+.registration-page .choice small {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.registration-page .choice .reason {
+  color: #f2cda0;
+}
+.registration-page .box input {
+  border-color: #98a4b8;
+  background: #111419;
+  width: 24px;
+  height: 24px;
+}
+.registration-page .box input:checked {
+  background: white;
+}
+.registration-page .box svg {
+  color: #080a0f;
+}
+.registration-page .choice:has(:disabled) input {
+  background: #24272d;
+  border-color: #505866;
+}
+.option details {
+  margin-left: calc(clamp(48px, 4.2vw, 68px) + 25px);
+}
+.option summary {
+  font-size: 14px;
+  min-height: 38px;
+}
+.option summary:before {
+  content: "+";
+  font-size: 18px;
+}
+.option details[open] summary:before {
+  content: "−";
+}
+.registration-page #review .hint {
+  margin-top: 12px;
+}
+.option details p {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+.registration-page .pass,
+.registration-page .pass-panel {
+  background: #15181e;
+}
+.registration-page .pass {
+  top: 110px;
+  box-shadow: none;
+}
+.registration-page .pass-cover:after {
+  background: linear-gradient(transparent, #090b11ee);
+}
+.registration-page .pass-cover em {
+  color: #dce1ee;
+}
+.registration-page .pass-body small {
+  font-size: 14px;
+}
+.registration-page .picks {
+  border-color: #49505b;
+}
+.registration-page :is(.fields, #lookup) input {
+  background: #15181e;
+  border-color: #606a7b;
+  color: white;
+}
+.registration-page input::placeholder {
+  color: #9da6b6;
+}
+.registration-page .size-control {
+  width: 44px;
+  height: 44px;
+  border-color: #676e79;
+}
+.registration-page .size-control:enabled:hover {
+  background: #252b37;
+}
+.registration-page :is(#field-error, #roster-error, #status) {
+  color: #ffbea6;
+  font-size: 15px;
+}
+.registration-page input[aria-invalid] {
+  border-color: #ffbea6;
+}
+.registration-page fieldset {
+  min-width: 0;
+}
+.registration-page .next-row {
+  background: #15181e;
+}
+.registration-page .reg-layout > form {
+  min-width: 0;
+}
+.registration-page .registration button:disabled {
+  opacity: 0.65;
+}
+@media (max-height: 780px) and (min-width: 741px) {
+  .registration-page .pass {
+    position: static;
+  }
+}
+@media (max-width: 740px) {
+  .registration-page .registration {
+    padding-top: 96px;
+    width: 90%;
+  }
+  .registration-page .progress {
+    width: 100%;
+  }
+  .registration-page .progress li {
+    flex: 0 1 auto;
+  }
+  .registration-page .progress {
+    justify-content: space-between;
+  }
+  .registration-page .progress li > span:nth-child(2) {
+    display: none;
+  }
+  .registration-page .progress li > span:first-child > span:last-child {
+    font-size: 13px;
+  }
+  .registration-page .choice {
+    padding: 10px 6px;
+  }
+  .registration-page .choice img {
+    width: 42px;
+  }
+  .registration-page .choice small {
+    font-size: 14px;
+  }
+  .option details {
+    margin-left: 58px;
+  }
+  .registration-page .roster-line {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .registration-page .next-row {
+    padding-inline: 4%;
+    gap: 6px;
+  }
+  .registration-page .next-row .btn {
+    padding-inline: 12px;
+  }
+  .registration-page .next-row small {
+    font-size: 13px;
+  }
+  .registration-page .hint {
+    font-size: 15px;
+  }
+  .registration-page .registration :is(input, summary, button) {
+    scroll-margin-bottom: 115px;
+  }
+}
+@media (max-width: 370px) {
+  .registration-page .progress li > span:first-child {
+    flex-direction: column;
+    align-items: start;
+  }
+  .registration-page .choice img,
+  .registration-page .next-row svg {
+    display: none;
+  }
+  .option details {
+    margin-left: 6px;
+  }
+}
+@media print {
+  body.registration-page {
+    color: black;
+    background: white;
+  }
+  .registration-page #status {
+    color: black;
+  }
+}

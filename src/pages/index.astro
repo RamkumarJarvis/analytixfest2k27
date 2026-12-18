@@ -1,23 +1,31 @@
 ---
-import { events } from "../../events.json";
-import Site from "../layouts/Site.astro";
+import { advertisedFeeINRPerParticipant as fee } from "../../events.json";
+import EventGuide from "../EventGuide.astro";
 import StaggeredText from "../bits/staggered-text";
+import Site from "../layouts/Site.astro";
+import "../campus.css";
 import Gallery from "../bits/gallery-2";
-import PondImage from "../bits/pond-image";
 import {
   ArrowUpRight,
-  ArrowDown,
+  ChevronsRight,
   CalendarDays,
   MapPin,
   Ticket,
+  Sun,
+  Moon,
 } from "@lucide/astro";
 const schedule = [
   ["08:30 AM", "Registration & ID collection", "Auditorium foyer"],
   ["09:30 AM", "Inaugural ceremony", "Multipurpose Auditorium"],
   [
     "10:30 AM",
-    "Technical events, Buildathon & Franchise Auction",
-    "Labs and auditorium",
+    "Technical events & Franchise Auction",
+    "Classroom 304, labs and auditorium",
+  ],
+  [
+    "Time TBC",
+    "Buildathon",
+    "Old Auditorium Lab · Event listing 10:30 AM – 3:45 PM, programme 10:45 AM – 4:00 PM. Confirm before travel.",
   ],
   ["01:00 PM", "Lunch break", "Dining Hall & Quadrangle"],
   [
@@ -30,34 +38,91 @@ const schedule = [
 ---
 
 <Site>
+  <button
+    class="theme-key"
+    type="button"
+    aria-label="Light theme"
+    aria-pressed="false"
+    hidden
+  >
+    <Sun size={19} />
+    <Moon size={19} />
+    <svg
+      width="24"
+      height="16"
+      viewBox="0 0 30 16"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      aria-hidden="true"
+    >
+      <path opacity=".22" d="M3.5 2.5l5.5 5.5-5.5 5.5" />
+      <path opacity=".48" d="M12 2.5l5.5 5.5-5.5 5.5" />
+      <path d="M20.5 2.5l5.5 5.5-5.5 5.5" />
+    </svg>
+  </button>
   <section class="hero">
-    <img
-      class="hero-photo"
-      src="/students.webp"
-      alt="Students gathered around a laptop on campus"
-      fetchpriority="high"
-      width="1672"
-      height="941"
-    />
+    <div class="hero-photo">
+      <div class="exposure" aria-hidden="true"></div>
+      <img
+        src="/gate-dusk.webp"
+        width="1836"
+        height="856"
+        fetchpriority="high"
+        alt=""
+      />
+    </div>
     <div class="wrap intro">
-      <p class="eyebrow">PG Department of Data Science</p>
       <h1>
-        AnalytixFest <em>2K27</em>
+        <span>AnalytixFest</span>
+        <br />
+        <em>2K27.</em>
       </h1>
       <p class="lead">
-        A state-level intercollegiate symposium
-        <br /> on data science and analytics.
+        An intercollegiate data science symposium with nine competitions.
       </p>
-      <div class="actions">
-        <a class="btn" href="/register">
-          Register now <ArrowUpRight />
-        </a>
+      <p class="where">
+        19 January 2027 · 8:30 AM IST
+        <br />
+        Bishop Heber College, Tiruchirappalli
+      </p>
+      <div class="hero-actions">
         <a href="#events" class="explore">
-          Explore events <ArrowDown />
+          <span>
+            <ChevronsRight />
+          </span>
+          Explore events
+        </a>
+        <a class="btn" href="/register">
+          Register
         </a>
       </div>
     </div>
-    <div class="wrap info">
+    <a class="snapshot" href="#schedule">
+      <span class="snapshot-art" aria-hidden="true"></span>
+      <span class="snapshot-date">
+        19 Jan 2027 <ArrowUpRight size={15} />
+      </span>
+      <strong>View schedule</strong>
+      <small>Auditorium foyer · 8:30 AM</small>
+    </a>
+    <div class="signature" aria-hidden="true">
+      <StaggeredText external as="span" segmentBy="chars" text="analytixfest" />
+    </div>
+  </section>
+  <section class="wrap block about" id="about" tabindex="-1">
+    <h2 class="reveal">
+      <StaggeredText external as="span" text="One day at" />{" "}
+      <img src="/gate-day.webp" loading="lazy" alt="" />{" "}
+      <StaggeredText external as="span" text="Bishop Heber." />{" "}
+      <em>
+        <StaggeredText external as="span" text="Build a prototype, pitch an idea or" />{" "}
+        <img src="/events/8.jpg" alt="" />{" "}
+        <StaggeredText external as="span" text="follow the clues." />
+      </em>
+    </h2>
+    <StaggeredText external as="p" text="The PG Department of Data Science hosts this state-level symposium. Your pass includes an ID, lunch, refreshments and a participation certificate." />
+    <div class="info">
       <div>
         <CalendarDays />
         <span>
@@ -73,7 +138,7 @@ const schedule = [
       <div>
         <Ticket />
         <span>
-          ₹250 per participant<small>Lunch &amp; refreshments included</small>
+          ₹{fee} per participant<small>Advertised fee</small>
         </span>
       </div>
       <div class="timer" aria-label="Time until check-in">
@@ -86,47 +151,9 @@ const schedule = [
       </div>
     </div>
   </section>
-  <section class="wrap about block" id="about">
-    <div class="reveal">
-      <p class="eyebrow">The symposium</p>
-      <h2 aria-label="A day at Bishop Heber.">
-        <StaggeredText
-          client:visible
-          as="span"
-          text="A day at Bishop Heber."
-          direction="bottom"
-          delay={60}
-          blur={false}
-        />
-      </h2>
-      <p>
-        Join students from across Tamil Nadu for nine competitions, from
-        debugging code and presenting research to pitching an ad on stage.
-      </p>
-      <p>
-        Enter the Buildathon or Franchise Auction on its own, or pair one
-        technical event with one non-technical event. Your pass includes an ID,
-        lunch, refreshments and a participation certificate.
-      </p>
-      <a class="textlink" href="https://bhc.edu.in/">
-        Visit the college <ArrowUpRight />
-      </a>
-    </div>
-    <div class="campus reveal">
-      <PondImage
-        client:visible
-        src="/campus.jpg"
-        alt="Bishop Heber College campus"
-        radius={24}
-        aspectRatio={1.38}
-        autoplay={false}
-        force={0.24}
-        chromatic={0.01}
-      />
-    </div>
-  </section>
-  <div id="events">
-    <Gallery client:load />
+  <EventGuide />
+  <div id="studio" tabindex="-1">
+    <Gallery client:visible={{ rootMargin: "300px" }} />
     <noscript>
       <style is:inline>
         .festival,
@@ -134,27 +161,28 @@ const schedule = [
           display: none !important;
         }
       </style>
-      <div class="wrap block">
-        <h2>Competitions</h2>
-        {events.map((e) => (
-          <article>
-            <h3>{e.activity}</h3>
-            <p>
-              {e.time} · {e.venue}
-            </p>
-            <p>{e.summary}</p>
-          </article>
-        ))}
-      </div>
     </noscript>
   </div>
-  <section class="wrap block schedule" id="schedule">
+  <section class="wrap block schedule" id="schedule" tabindex="-1">
     <div class="reveal">
       <p class="eyebrow">19 January 2027 · IST</p>
-      <h2>The programme</h2>
-      <p>Check in at the auditorium foyer from 8:30 AM.</p>
+      <StaggeredText external as="h2" text="Schedule" />
+      <StaggeredText external as="p" text="Check in from 8:30 AM at the Multipurpose Auditorium foyer, Bishop Heber College, Puthur, Tiruchirappalli 620017." />
+      <p>
+        <a
+          class="textlink"
+          href="https://www.google.com/maps/search/?api=1&query=Bishop+Heber+College+Tiruchirappalli"
+        >
+          Get directions <ArrowUpRight />
+        </a>{" "}
+        ·{" "}
+        <a class="textlink" href="#contact">
+          Contact organisers
+        </a>
+      </p>
+      <StaggeredText external as="p" text="CS Lab 3 and the auditorium have overlapping bookings in the listings. Confirm rooms with the event coordinators." />
       <a class="btn" href="/register">
-        Get your pass <ArrowUpRight />
+        Register <ArrowUpRight />
       </a>
     </div>
     <ol>
@@ -162,13 +190,39 @@ const schedule = [
         <li class="reveal">
           <time>{time}</time>
           <div>
-            <h3>{title}</h3>
-            {location}
+            <StaggeredText external as="h3" text={title} />
+            <StaggeredText external as="span" text={location} />
           </div>
         </li>
       ))}
     </ol>
   </section>
+  <section class="closing wrap" aria-labelledby="farewell">
+    <div class="closing-photo" aria-hidden="true">
+      <img src="/gate-dusk.webp" loading="lazy" alt="" />
+    </div>
+    <div class="invitation">
+      <h2 id="farewell">
+        <StaggeredText external as="span" text="See you" /> <em><StaggeredText external as="span" text="at Heber." /></em>
+      </h2>
+      <p>19 January 2027 · Tiruchirappalli</p>
+      <div class="hero-actions">
+        <a class="btn" href="/register">
+          Register <ChevronsRight />
+        </a>
+        <a class="textlink" href="#contact">
+          Talk to the team
+        </a>
+      </div>
+    </div>
+  </section>
+  <p class="wrap credit">
+    Day and dusk illustrations adapted with AI from{" "}
+    <a href="https://commons.wikimedia.org/wiki/File:BishopCllg2.jpg">
+      Bishop Heber College by Vishal ruv
+    </a>{" "}
+    · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+  </p>
 </Site>
 <script>
   document.addEventListener("astro:page-load", () => {

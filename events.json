@@ -14,6 +14,8 @@
   "events": [
     {
       "activity": "Buildathon",
+      "purpose": "Extend an open-source project and defend your prototype.",
+      "notice": "Time unconfirmed. The programme lists 10:45 AM – 4:00 PM instead. Check with the coordinators.",
       "sourceTitle": "VECNA'S PARADOX",
       "category": "FLAGSHIP",
       "standalone": true,
@@ -35,6 +37,7 @@
     },
     {
       "activity": "Paper Presentation",
+      "purpose": "Present your research, starting with a short abstract.",
       "sourceTitle": "HAWKINS LAB DOSSIER",
       "category": "TECHNICAL",
       "standalone": false,
@@ -56,6 +59,7 @@
     },
     {
       "activity": "Bug Flayer",
+      "purpose": "Find and fix errors in code after a programming quiz.",
       "sourceTitle": "CEREBRO CODE",
       "category": "TECHNICAL",
       "standalone": false,
@@ -77,6 +81,8 @@
     },
     {
       "activity": "Data Investigation",
+      "purpose": "Turn a raw dataset into an Excel or Power BI dashboard.",
+      "notice": "Confirm the room with the coordinators. Prompt Engineering is listed here at the same time.",
       "sourceTitle": "HELLFIRE QUERY",
       "category": "TECHNICAL",
       "standalone": false,
@@ -98,6 +104,8 @@
     },
     {
       "activity": "Prompt Engineering",
+      "purpose": "Write a prompt that reproduces a reference image.",
+      "notice": "Confirm the room with the coordinators. Data Investigation is listed here at the same time.",
       "sourceTitle": "Promptecna",
       "category": "TECHNICAL",
       "standalone": false,
@@ -119,6 +127,8 @@
     },
     {
       "activity": "Franchise Auction",
+      "purpose": "Draft an IPL squad in a simulated auction.",
+      "notice": "Confirm the afternoon venue. Ad-Zap is also listed in the auditorium.",
       "sourceTitle": "ARCADE DRAFT",
       "category": "NON-TECHNICAL",
       "standalone": true,
@@ -140,6 +150,7 @@
     },
     {
       "activity": "Corporate Walk",
+      "purpose": "Demonstrate stage presence in a business-attire walk and performance.",
       "sourceTitle": "HELLFIRE BOARDROOM",
       "category": "NON-TECHNICAL",
       "standalone": false,
@@ -161,6 +172,8 @@
     },
     {
       "activity": "Ad-Zap",
+      "purpose": "Create and perform an advertisement on a surprise topic.",
+      "notice": "Confirm the venue. Franchise Auction is also listed in the auditorium.",
       "sourceTitle": "SURFER BOY PITCH",
       "category": "NON-TECHNICAL",
       "standalone": false,
@@ -182,6 +195,7 @@
     },
     {
       "activity": "Treasure Hunt",
+      "purpose": "Solve a sequence of clues on campus after a qualifying test.",
       "sourceTitle": "DUNGEONS & DATA",
       "category": "NON-TECHNICAL",
       "standalone": false,
@@ -194,10 +208,6 @@
         {
           "name": "Jerlin",
           "phone": "+918637691324"
-        },
-        {
-          "name": "TBD Coordinator",
-          "phone": "+910000000000"
         }
       ]
     }
