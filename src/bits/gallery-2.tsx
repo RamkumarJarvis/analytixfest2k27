@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 
 import {
-  ArrowDown,
+  ArrowUpRight,
   ArrowLeft,
   ArrowRight,
   MapPin,
@@ -112,12 +112,7 @@ export default function Gallery2() {
           <p className="eyebrow">
             {String(current + 1).padStart(2, "0")} / 09 ·{" "}
             {programme[current].group}
-            {event.notice && (
-              <span className="deck-note">
-                {" "}
-                · {current === 0 ? "Confirm time" : "Confirm room"}
-              </span>
-            )}
+            {event.notice && <span className="deck-note"> · Confirm room</span>}
           </p>
           <StaggeredText external as="h3" text={event.activity} />
           <p className="rules">{programme[current].purpose}</p>
@@ -143,8 +138,8 @@ export default function Gallery2() {
             >
               Register <ArrowRight size={17} />
             </a>
-            <a href="#schedule" className="textlink">
-              Schedule <ArrowDown size={16} />
+            <a href={"/events/" + programme[current].slug} className="textlink">
+              View event <ArrowUpRight size={16} />
             </a>
           </div>
           <details key={current}>

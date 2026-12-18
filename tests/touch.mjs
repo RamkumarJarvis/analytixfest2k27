@@ -7,6 +7,7 @@ try {
     [390, 844],
   ]) {
     const p = await b.newPage({
+      colorScheme: "dark",
       viewport: { width, height },
       hasTouch: true,
       isMobile: true,

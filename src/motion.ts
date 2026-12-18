@@ -6,6 +6,16 @@ import { shapePath } from "./shape";
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+// A click overrides the theme for this visit, until the device switches again.
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+function applyTheme(dark: boolean) {
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document
+    .querySelector(".theme-key")
+    ?.setAttribute("aria-pressed", String(!dark));
+  document.dispatchEvent(new Event("festival-theme"));
+}
+systemTheme.addEventListener("change", (e) => applyTheme(e.matches));
 let dispose: (() => void) | undefined;
 export function installMotion() {
   dispose?.();
@@ -18,14 +28,7 @@ export function installMotion() {
   key.setAttribute("aria-pressed", String(!dark()));
   key.onclick = async () => {
     if (root.hasAttribute("data-switching")) return;
-    const change = () => {
-      root.dataset.theme = dark() ? "light" : "dark";
-      key.setAttribute("aria-pressed", String(!dark()));
-      document.dispatchEvent(new Event("festival-theme"));
-      try {
-        localStorage.setItem("festival-theme", root.dataset.theme);
-      } catch {}
-    };
+    const change = () => applyTheme(!dark());
     if (
       !document.startViewTransition ||
       matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -58,11 +61,54 @@ export function installMotion() {
     );
   });
   if (!hero) {
-    // The registration wizard changes the page height as students edit teams.
+    const activeSections: ScrollTrigger[] = [];
+    if (document.querySelector(".folio")) {
+      const links =
+        document.querySelectorAll<HTMLAnchorElement>(".folio-index a");
+      links.forEach((link) => {
+        activeSections.push(
+          ScrollTrigger.create({
+            trigger: link.hash,
+            start: "top 32%",
+            end: "bottom 32%",
+            onToggle: ({ isActive }) => {
+              if (isActive) link.setAttribute("aria-current", "location");
+              else link.removeAttribute("aria-current");
+            },
+          }),
+        );
+      });
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.to(".folio-cover img", {
+          scale: 1.07,
+          yPercent: 3,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".folio-cover",
+            start: "top 15%",
+            end: "bottom top",
+            scrub: true,
+          },
+        });
+        document.querySelectorAll(".rule h3, .folio-next").forEach((el) => {
+          gsap.from(el, {
+            y: 14,
+            opacity: 0.4,
+            filter: "blur(5px)",
+            duration: 0.65,
+            ease: "power3.out",
+            clearProps: "filter,opacity,transform",
+            scrollTrigger: { trigger: el, start: "top 94%", once: true },
+          });
+        });
+      });
+    }
+    // Expanding draft notes and changing wizard steps both move the footer.
     const resize = new ResizeObserver(() => ScrollTrigger.refresh());
     resize.observe(document.getElementById("main")!);
     dispose = () => {
       resize.disconnect();
+      activeSections.forEach((section) => section.kill());
       media.revert();
     };
     document.addEventListener("astro:before-swap", dispose, { once: true });
@@ -266,7 +312,7 @@ export function installMotion() {
         ".event-group h3",
         ".listing h4",
         ".listing p.staggered-text",
-        ".listing > a",
+        ".listing > a:not(.print)",
         ".logistics",
         ".competition summary",
         ".guide-note",
@@ -429,7 +475,19 @@ export function installMotion() {
   document.addEventListener("astro:before-swap", dispose, { once: true });
 }
 
+// Only the next-event link hands its photograph to the arriving cover.
+document.addEventListener("astro:before-preparation", (event) => {
+  document.querySelector(".folio-cover")?.removeAttribute("data-open");
+  const next = document.querySelector<HTMLAnchorElement>(".folio-next");
+  next?.toggleAttribute("data-open", next.href === event.to.href);
+});
+
 document.addEventListener("astro:before-swap", (event) => {
+  if (document.querySelector(".folio-next[data-open]")) {
+    event.newDocument
+      .querySelector(".folio-cover")
+      ?.setAttribute("data-open", "");
+  }
   const theme = document.documentElement.dataset.theme;
   if (theme) event.newDocument.documentElement.dataset.theme = theme;
   const toggle =

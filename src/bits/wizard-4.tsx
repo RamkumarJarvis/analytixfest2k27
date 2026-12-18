@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CalendarDays,
+  Clock,
   Check,
   Info,
   MapPin,
@@ -19,6 +20,7 @@ import { price, type Entry } from "../registration";
 import { groups, programme } from "../programme";
 import { TeamForm, CollegeFields } from "./forms-14";
 import Checkout from "../Checkout";
+import FormSubmission, { RegistrationReference } from "../FormSubmission";
 const cx = (...c: (string | false | null | undefined)[]) =>
   c.filter(Boolean).join(" ");
 
@@ -98,9 +100,11 @@ function Progress({ step }: { step: number }) {
 export default function Wizard4({
   initial,
   ready,
+  collect,
 }: {
   initial: string | null;
   ready: boolean;
+  collect: boolean;
 }) {
   const [selected, setSelected] = useState<number[]>(() =>
     events.flatMap((_, i) => (String(i) === initial ? [i] : [])),
@@ -127,6 +131,14 @@ export default function Wizard4({
     requestAnimationFrame(() => field.scrollIntoView({ block: "center" }));
   }
   const [locked, setLocked] = useState(false);
+  const [reference, setReference] = useState("");
+  const title = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (reference) {
+      title.current?.focus({ preventScroll: true });
+      title.current?.scrollIntoView({ block: "start" });
+    }
+  }, [reference]);
   const [paid, setPaid] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   function move(next: number) {
@@ -233,11 +245,13 @@ export default function Wizard4({
       <div className="reg-heading">
         <div>
           <p className="eyebrow">AnalytixFest 2K27</p>
-          <h1>Event registration</h1>
+          <h1 ref={title} tabIndex={-1}>
+            {reference ? "Registration recorded" : "Event registration"}
+          </h1>
         </div>
-        {!paid && <Progress step={step} />}
+        {!paid && !reference && <Progress step={step} />}
       </div>
-      {!ready && (
+      {!ready && !collect && (
         <div className="preview-note">
           <Info size={17} />
           <span>
@@ -258,22 +272,31 @@ export default function Wizard4({
             setInvalid("");
           }}
         >
-          <p className="step-count" aria-live="polite">
-            Step {step + 1} of 3
-          </p>
-          <h2 ref={heading} tabIndex={-1}>
-            {["Choose your events", "Team details", "Review your entry"][step]}
-          </h2>
+          {reference ? (
+            <RegistrationReference reference={reference} amount={amount} />
+          ) : (
+            <>
+              <p className="step-count" aria-live="polite">
+                Step {step + 1} of 3
+              </p>
+              <h2 ref={heading} tabIndex={-1}>
+                {
+                  ["Choose your events", "Team details", "Review your entry"][
+                    step
+                  ]
+                }
+              </h2>
+            </>
+          )}
           <section hidden={step !== 0}>
             <p className="hint">
               Enter one event or pair a technical event with a non-technical
-              one. Standalone events must be entered alone.
+              one. Enter Buildathon or IPL Auction on its own.
             </p>
             <details className="fee-guide">
               <summary>₹{fee} per person · Rules &amp; fees</summary>
               <p className="hint">
-                You can pair Bug Flayer with Ad-Zap. Choose Buildathon or
-                Franchise Auction on its own.
+                For example, you can pair Bug Flayer with Ad-Zap.
               </p>
               <p className="hint">
                 The estimate counts each email once across events. Confirm
@@ -365,6 +388,12 @@ export default function Wizard4({
                               <p className="notice">{event.notice}</p>
                             )}
                             <p>{event.summary}</p>
+                            <a
+                              className="read-event"
+                              href={"/events/" + event.slug}
+                            >
+                              Full rules for {event.activity} ↗
+                            </a>
                           </details>
                         </div>
                       );
@@ -409,22 +438,32 @@ export default function Wizard4({
           </fieldset>
           {step === 2 && entry && (
             <section id="review">
-              <p className="hint">
-                {locked
-                  ? "Check payment status below before retrying."
-                  : ready
-                    ? "Check each roster and the total before opening Razorpay. Payment must be verified to confirm registration."
-                    : "Preview only. No entry has been submitted and no payment has been taken."}
-              </p>
+              {!reference && (
+                <p className="hint">
+                  {collect
+                    ? "Check the roster and fee estimate before submitting."
+                    : locked
+                      ? "Check payment status below before retrying."
+                      : ready
+                        ? "Check each roster and the total before opening Razorpay. Payment must be verified to confirm registration."
+                        : "Preview only. No entry has been submitted and no payment has been taken."}
+                </p>
+              )}
               <div className="review-group">
+                <p className="review-label">College &amp; contact</p>
                 <h3>{entry.college}</h3>
                 <p>{entry.phone}</p>
               </div>
               {entry.teams.map(({ id, people }) => (
                 <div key={id} className="review-group">
                   <h3>{events[id].activity}</h3>
-                  <p>
-                    {events[id].time} IST · {events[id].venue}
+                  <p className="event-info">
+                    <Clock size={16} />
+                    {events[id].time} IST
+                  </p>
+                  <p className="event-info">
+                    <MapPin size={16} />
+                    {events[id].venue}
                   </p>
                   {events[id].notice && (
                     <p className="notice">{events[id].notice}</p>
@@ -437,18 +476,30 @@ export default function Wizard4({
                   ))}
                 </div>
               ))}
-              <div className="person">
-                <b>
-                  ₹{fee} × {count} unique{" "}
-                  {count === 1 ? "participant" : "participants"}
-                </b>
-                <b>₹{amount}</b>
-              </div>
-              <p className="hint">
-                Total based on distinct email addresses.{" "}
-                {entry.teams.length > 1 &&
-                  "Confirm the fee for shared participants with the organisers."}
-              </p>
+              {!reference && (
+                <>
+                  {" "}
+                  <div className="person">
+                    <b>
+                      ₹{fee} × {count} unique{" "}
+                      {count === 1 ? "participant" : "participants"}
+                    </b>
+                    <b>₹{amount}</b>
+                  </div>
+                  <p className="hint">
+                    Total based on distinct email addresses.{" "}
+                    {entry.teams.length > 1 &&
+                      "Confirm the fee for shared participants with the organisers."}
+                  </p>
+                  {collect && (
+                    <FormSubmission
+                      entry={entry}
+                      lock={setLocked}
+                      onRecorded={setReference}
+                    />
+                  )}
+                </>
+              )}
             </section>
           )}
           {!locked && step > 0 && (
@@ -467,9 +518,7 @@ export default function Wizard4({
           <div className="pass-panel">
             <div className="pass-cover">
               <img alt="" src="/night.webp" />
-              <span>
-                AnalytixFest <em>2K27</em>
-              </span>
+              <span>AnalytixFest 2K27</span>
             </div>
             <div className="pass-body">
               <h3>Registration summary</h3>
@@ -513,7 +562,7 @@ export default function Wizard4({
                   Includes ID pass, lunch and refreshments.
                 </small>
               </div>
-              {!ready && step === 2 && (
+              {!ready && !collect && step === 2 && (
                 <p className="closed">
                   <Ticket />
                   Preview complete · No payment taken

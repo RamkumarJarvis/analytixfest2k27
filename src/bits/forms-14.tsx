@@ -64,33 +64,35 @@ export function TeamForm({
     <article className="roster">
       <div className="roster-line">
         <h3>{event.activity}</h3>
-        <div
-          role="group"
-          aria-label={`${event.activity} team size`}
-          className="quantity"
-        >
-          <button
-            type="button"
-            aria-label={`Remove one ${event.activity}`}
-            disabled={n <= event.minimum}
-            onClick={() => change(-1)}
-            className="size-control"
+        {event.minimum !== event.maximum && (
+          <div
+            role="group"
+            aria-label={`${event.activity} team size`}
+            className="quantity"
           >
-            <Minus size={16} />
-          </button>
-          <output aria-live="polite" className="w-8 text-center tabular-nums">
-            {n}
-          </output>
-          <button
-            type="button"
-            aria-label={`Add one ${event.activity}`}
-            disabled={n >= event.maximum}
-            onClick={() => change(1)}
-            className="size-control"
-          >
-            <Plus size={16} />
-          </button>
-        </div>
+            <button
+              type="button"
+              aria-label={`Remove one ${event.activity}`}
+              disabled={n <= event.minimum}
+              onClick={() => change(-1)}
+              className="size-control"
+            >
+              <Minus size={16} />
+            </button>
+            <output aria-live="polite" className="w-8 text-center tabular-nums">
+              {n}
+            </output>
+            <button
+              type="button"
+              aria-label={`Add one ${event.activity}`}
+              disabled={n >= event.maximum}
+              onClick={() => change(1)}
+              className="size-control"
+            >
+              <Plus size={16} />
+            </button>
+          </div>
+        )}
       </div>
       <p>
         {programme[id].team} · {event.time} IST · {event.venue}

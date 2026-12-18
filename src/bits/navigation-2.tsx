@@ -58,7 +58,7 @@ const programme = [
 const floatingShadow =
   "shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.25)]";
 
-export default function Navigation2({ home }: { home: boolean }) {
+export default function Navigation2({ entry }: { entry?: string }) {
   const [activeMenu, setActiveMenu] = useState<"festival" | "mobile" | null>(
     null,
   );
@@ -91,8 +91,8 @@ export default function Navigation2({ home }: { home: boolean }) {
     };
   }, [activeMenu]);
   const action = (
-    <a className="btn compact" href={home ? "/register" : "/"}>
-      {home ? "Register now" : "Home"} <ArrowUpRight />
+    <a className="btn compact" href={entry ?? "/"}>
+      {entry ? "Register now" : "Home"} <ArrowUpRight />
     </a>
   );
   return (

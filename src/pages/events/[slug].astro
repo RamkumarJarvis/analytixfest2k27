@@ -1,0 +1,146 @@
+---
+import Site from "../../layouts/Site.astro";
+import { programme } from "../../programme";
+import { rulebooks } from "../../rulebooks";
+import { advertisedFeeINRPerParticipant as fee } from "../../../events.json";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  Phone,
+  ChevronDown,
+} from "@lucide/astro";
+import "../../event.css";
+
+export const prerender = true;
+export function getStaticPaths() {
+  return programme.map((event) => ({
+    params: { slug: event.slug },
+    props: { event },
+  }));
+}
+const { event } = Astro.props;
+const next = programme[(event.id + 1) % programme.length];
+const book = rulebooks[event.slug];
+const register = "/register?event=" + event.id;
+const number = (n: number) => String(n).padStart(2, "0");
+const checks = [event.notice, book.check].filter(Boolean);
+---
+
+<Site event={event}>
+  <article class="folio wrap">
+    <div class="folio-line">
+      <a href={"/#event-" + event.id}>
+        <ArrowLeft size={18} /> All events
+      </a>
+      <span>
+        {event.group} <span aria-hidden="true">/</span> {number(event.id + 1)}{" "}
+        of {number(programme.length)}
+      </span>
+    </div>
+    <header class="folio-cover">
+      <img
+        src={"/events/" + event.id + "-wide.webp"}
+        fetchpriority="high"
+        alt=""
+      />
+      <h1>{event.activity}</h1>
+    </header>
+    <div class="folio-intro">
+      <p>{event.purpose}</p>
+      <a
+        class="btn"
+        href={register}
+        aria-label={"Register for " + event.activity}
+      >
+        Register <ArrowUpRight />
+      </a>
+    </div>
+    <dl class="folio-facts">
+      <div>
+        <dt>19 January 2027</dt>
+        <dd>{event.time} IST</dd>
+      </div>
+      <div>
+        <dt>Venue</dt>
+        <dd>{event.venue}</dd>
+      </div>
+      <div>
+        <dt>Team size</dt>
+        <dd>{event.team}</dd>
+      </div>
+      <div>
+        <dt>Festival pass</dt>
+        <dd>₹{fee} per person</dd>
+      </div>
+    </dl>
+    {checks.length > 0 && (
+      <div class="folio-alert">
+        {checks.map((note) => (
+          <p>{note}</p>
+        ))}
+        <a href="#coordinators">
+          Contact coordinators <ChevronDown size={16} />
+        </a>
+      </div>
+    )}
+    <section class="folio-body" aria-labelledby="book-title">
+      <div class="folio-index">
+        <h2 id="book-title">Rules &amp; regulations</h2>
+        <nav aria-label="Jump to a rule section">
+          {book.sections.map(([title], i) => (
+            <a href={"#rule-" + (i + 1)}>
+              <span>{number(i + 1)}</span>
+              {title}
+            </a>
+          ))}
+        </nav>
+      </div>
+      <div class="folio-sections">
+        {book.sections.map(([title, ...points], i) => (
+          <section id={"rule-" + (i + 1)} tabindex="-1" class="rule">
+            <h3>
+              <span aria-hidden="true">{number(i + 1)}</span>
+              {title}
+            </h3>
+            {points.map((point) => (
+              <p>{point}</p>
+            ))}
+          </section>
+        ))}
+        {book.draft && (
+          <details class="draft-rules">
+            <summary>
+              Draft scoring and submission guide <ChevronDown size={18} />
+            </summary>
+            {book.draft.map((point) => (
+              <p>{point}</p>
+            ))}
+          </details>
+        )}
+        <section id="coordinators" tabindex="-1" class="rule">
+          <h3>Event coordinators</h3>
+          {event.coordinators.map((c) => (
+            <a class="folio-call" href={"tel:" + c.phone.replaceAll(" ", "")}>
+              <Phone size={16} />
+              {c.name} <span>{c.phone}</span>
+            </a>
+          ))}
+          <p class="awards">
+            The winner and runner-up receive shields and certificates of
+            appreciation.
+          </p>
+          <a href={register} class="btn">
+            Register for {event.activity} <ArrowUpRight />
+          </a>
+        </section>
+      </div>
+    </section>
+    <a class="folio-next" href={"/events/" + next.slug}>
+      <img alt="" loading="lazy" src={"/events/" + next.id + "-wide.webp"} />
+      <span>Next event</span>
+      <strong>{next.activity}</strong>
+      <ArrowRight aria-hidden="true" />
+    </a>
+  </article>
+</Site>

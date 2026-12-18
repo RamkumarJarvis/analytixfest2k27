@@ -2,7 +2,8 @@
 import Site from "../layouts/Site.astro";
 import Wizard from "../bits/wizard-4";
 import "../registration.css";
-// The Vercel build has no checkout endpoint, so keys set there must not open payments.
+import { formEnabled } from "../form-record";
+// The SQLite checkout needs a persistent Node host.
 const ready =
   !process.env.VERCEL &&
   Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
@@ -14,6 +15,11 @@ const initial = Astro.url.searchParams.get("event");
     Enable JavaScript to choose your events and review your registration.
   </noscript>
   <div class="registration-entrance">
-    <Wizard client:load initial={initial} ready={ready} />
+    <Wizard
+      client:load
+      initial={initial}
+      ready={ready}
+      collect={!ready && formEnabled()}
+    />
   </div>
 </Site>

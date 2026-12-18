@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 const b = await chromium.launch({ channel: "chrome" });
 const errors = [];
 try {
-  const p = await b.newPage({ reducedMotion: "reduce" });
+  const p = await b.newPage({ colorScheme: "dark", reducedMotion: "reduce" });
   await p.goto("http://localhost:4321/#studio");
   await p.waitForSelector(".studio-planes");
   for (const [width, height] of [

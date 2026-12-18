@@ -38,7 +38,7 @@ try {
       const row = p.locator("#event-" + id);
       assert((await row.innerText()).includes(e.activity));
       assert.equal(
-        await row.locator("a").first().getAttribute("href"),
+        await row.locator('a[href^="/register?"]').getAttribute("href"),
         "/register?event=" + id,
       );
       await row.locator("summary").focus();
@@ -46,17 +46,17 @@ try {
       assert((await row.innerText()).includes(e.summary));
       await p.keyboard.press("Enter");
     }
-    await p.locator("#event-2 .listing a").click();
+    await p.locator('#event-2 .listing a[href^="/register?"]').click();
     await p.waitForURL("**/register?event=2");
     await shot("register");
     const box = (name) => p.getByRole("checkbox", { name, exact: true });
     assert(await box("Bug Flayer").isChecked());
     assert(await box("Prompt Engineering").isDisabled());
-    assert(await box("Franchise Auction").isDisabled());
+    assert(await box("IPL Auction").isDisabled());
     await box("Bug Flayer").uncheck();
-    await box("Franchise Auction").check();
+    await box("IPL Auction").check();
     assert.equal(await p.locator(".choice input:disabled").count(), 8);
-    await box("Franchise Auction").uncheck();
+    await box("IPL Auction").uncheck();
     await box("Bug Flayer").check();
     await box("Corporate Walk").check();
     const next = p.locator(".next");

@@ -5,6 +5,7 @@ try {
   for (const width of [1440, 390, 320]) {
     const mobile = width < 500;
     const page = await browser.newPage({
+      colorScheme: "dark",
       viewport: { width, height: 820 },
       isMobile: mobile,
       hasTouch: mobile,
@@ -75,7 +76,10 @@ try {
       await page.locator("html").getAttribute("data-switching"),
       null,
     );
+    await page.waitForSelector("html[data-theme=light]");
     await page.reload();
+    await page.waitForSelector("html[data-theme=dark]");
+    await page.emulateMedia({colorScheme:"light"});
     await page.waitForSelector("html[data-theme=light]");
     assert.deepEqual(errors, []);
     console.log("passed", width);

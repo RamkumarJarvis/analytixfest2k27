@@ -12,7 +12,7 @@ const contacts = [
   { name: "Balaji G", role: "Secretary", number: "+91 63831 36133" },
 ];
 
-export default function Footer8({ home }: { home: boolean }) {
+export default function Footer8({ entry }: { entry?: string }) {
   const cols = [
     {
       title: "Festival",
@@ -25,9 +25,9 @@ export default function Footer8({ home }: { home: boolean }) {
           ))}
           <a
             className="inline-flex items-center gap-1 font-semibold text-[var(--clay)]"
-            href={home ? "/register" : "/"}
+            href={entry ?? "/"}
           >
-            {home ? "Register" : "Festival home"} <ArrowUpRight size={16} />
+            {entry ? "Register" : "Festival home"} <ArrowUpRight size={16} />
           </a>
         </nav>
       ),

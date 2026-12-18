@@ -752,8 +752,8 @@
 .registration-page .pass-cover:after {
   background: linear-gradient(transparent, #090b11ee);
 }
-.registration-page .pass-cover em {
-  color: #dce1ee;
+.registration-page .pass-cover span {
+  color: white;
 }
 .registration-page .pass-body small {
   font-size: 14px;
@@ -916,6 +916,7 @@
   &
     :is(
       .hint,
+      .option details p,
       .step-count,
       .selection-help,
       .roster p,
@@ -981,5 +982,147 @@
   }
   .registration-page #status {
     color: black;
+  }
+}
+.form-submit {
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+.form-submit .btn {
+  margin-top: 16px;
+}
+.registration h1[tabindex] {
+  scroll-margin-top: 120px;
+  outline: none;
+  text-wrap: balance;
+}
+.registration .reg-layout:has(#review) {
+  margin-top: clamp(32px, 3.6vw, 58px);
+  column-gap: clamp(36px, 5vw, 88px);
+}
+.recorded {
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--edge);
+}
+.registration-page .registration .recorded h2 {
+  font-size: 18px;
+  letter-spacing: -0.025em;
+  margin-bottom: 12px;
+}
+.reference-row,
+.payment-due,
+.reference-row button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.reference-row,
+.payment-due {
+  justify-content: space-between;
+}
+.reference-row code {
+  font:
+    500 clamp(15px, 1.4vw, 21px)/1.5 ui-monospace,
+    monospace;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.reference-row button {
+  border: 1px solid var(--edge);
+  padding: 0 18px;
+  min-height: 44px;
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: 40px;
+}
+.reference-row button:hover {
+  border-color: currentColor;
+}
+.recorded [role="status"]:not(:empty):not(.sr-only) {
+  display: block;
+  margin-top: 10px;
+}
+.recorded .hint {
+  margin-top: 8px;
+}
+.payment-due {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 24px;
+}
+.payment-due strong {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+}
+#review .review-group {
+  padding-block: clamp(25px, 2.3vw, 36px);
+}
+#review .review-group p {
+  margin: 8px 0 0;
+  font-size: 16px;
+}
+#review .review-group .review-label {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#review .review-group h3 {
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+}
+#review .event-info {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+#review .event-info svg {
+  flex: none;
+  margin-top: 4px;
+}
+#review .review-group .person {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  margin-top: 22px;
+  gap: 4px 24px;
+  line-height: 1.55;
+}
+#review .person + .person {
+  margin-top: 12px;
+}
+#review .person span {
+  font-size: 16px;
+}
+#review > .person {
+  margin-top: 26px;
+}
+#review .form-submit {
+  margin-top: 30px;
+  line-height: 1.65;
+}
+.registration-page .registration:has(#review) .pass-body {
+  padding: clamp(22px, 2vw, 34px);
+}
+.registration:has(#review) .pass-body small {
+  line-height: 1.6;
+}
+@media (max-width: 980px) {
+  #review .review-group .person {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 740px) {
+  .reference-row code {
+    font-size: clamp(14px, 4.6vw, 18px);
+  }
+  .recorded .hint {
+    margin-top: 12px;
+  }
+  .payment-due {
+    margin-top: 18px;
+  }
+  #review .review-group p,
+  #review .person span {
+    font-size: 15px;
   }
 }

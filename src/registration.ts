@@ -1,4 +1,5 @@
-import { events, advertisedFeeINRPerParticipant as fee } from "../events.json";
+import festival from "../events.json" with { type: "json" };
+const { events, advertisedFeeINRPerParticipant: fee } = festival;
 export type Entry = {
   college: string;
   phone: string;

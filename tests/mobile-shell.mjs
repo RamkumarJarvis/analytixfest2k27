@@ -5,6 +5,7 @@ const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const width of [390, 320, 1440]) {
     const page = await browser.newPage({
+      colorScheme: "dark",
       viewport: { width, height: 844 },
       hasTouch: width < 600,
       isMobile: width < 600,

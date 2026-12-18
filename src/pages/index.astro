@@ -1,5 +1,5 @@
 ---
-import { advertisedFeeINRPerParticipant as fee } from "../../events.json";
+import { date, advertisedFeeINRPerParticipant as fee } from "../../events.json";
 import EventGuide from "../EventGuide.astro";
 import StaggeredText from "../bits/staggered-text";
 import Site from "../layouts/Site.astro";
@@ -16,20 +16,16 @@ const schedule = [
   ["09:30 AM", "Inaugural ceremony", "Multipurpose Auditorium"],
   [
     "10:30 AM",
-    "Technical events & Franchise Auction",
-    "Classroom 304, labs and auditorium",
-  ],
-  [
-    "Time TBC",
-    "Buildathon",
-    "Old Auditorium Lab · Event listing 10:30 AM – 3:45 PM, programme 10:45 AM – 4:00 PM. Confirm before travel.",
+    "Technical events, Buildathon & IPL Auction",
+    "Admin Block, PG Block, CS Block and Multipurpose Auditorium",
   ],
   ["01:00 PM", "Lunch break", "Dining Hall & Quadrangle"],
   [
     "01:45 PM",
-    "Corporate Walk, Ad-Zap & Treasure Hunt",
-    "Admin Block, auditorium and playfield",
+    "Corporate Walk & Ad-Zap",
+    "Classroom 304 and Multipurpose Auditorium",
   ],
+  ["03:45 PM", "Treasure Hunt", "Starting classroom to be confirmed"],
   ["04:45 PM", "Valedictory & awards", "Multipurpose Auditorium"],
 ];
 ---
@@ -123,13 +119,35 @@ const schedule = [
           ₹{fee} per participant<small>Advertised fee</small>
         </span>
       </div>
-      <div class="timer" aria-label="Time until check-in">
-        {["Days", "Hrs", "Min", "Sec"].map((unit) => (
-          <span>
-            <b>00</b>
-            <small>{unit}</small>
-          </span>
-        ))}
+      <div class="timer" data-date={date}>
+        <div role="timer" aria-label="Time until check-in" hidden>
+          {["Days", "Hrs", "Min", "Sec"].map((unit) => (
+            <span>
+              <b>00</b>
+              <small>{unit}</small>
+            </span>
+          ))}
+        </div>
+        <div role="status" aria-atomic="true">
+          <a href="#schedule" hidden>
+            <span class="festival-label">
+              <StaggeredText external as="span" text="Festival in progress" />
+              <span aria-hidden="true">Let’s go, Heber!</span>
+            </span>
+            <small>
+              View schedule <ArrowUpRight />
+            </small>
+          </a>
+          <a href="#contact" hidden>
+            <span class="festival-label">
+              <StaggeredText external as="span" text="Festival ended" />
+              <span aria-hidden="true">That’s a wrap!</span>
+            </span>
+            <small>
+              Contact organisers <ArrowUpRight />
+            </small>
+          </a>
+        </div>
       </div>
     </div>
   </section>
@@ -169,7 +187,7 @@ const schedule = [
       <StaggeredText
         external
         as="p"
-        text="CS Lab 3 and the auditorium have overlapping bookings in the listings. Confirm rooms with the event coordinators."
+        text="Confirm Classroom 304 with the IPL Auction and Corporate Walk coordinators. Both events list the room from 1:45 to 3:45 PM."
       />
       <a class="btn" href="/register">
         Register <ArrowUpRight />
@@ -218,34 +236,97 @@ const schedule = [
   </p>
 </Site>
 <script>
-  document.addEventListener("astro:page-load", () => {
-    const timer = document.querySelector(".timer");
-    if (!timer) return;
-    const numbers = timer.querySelectorAll("b");
-    function tick() {
-      const t = Math.floor(
-        (Date.parse("2027-01-19T08:30:00+05:30") - Date.now()) / 1000,
+  function celebrate(timer: HTMLElement) {
+    if (
+      document.hidden ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    )
+      return;
+    const layer = document.createElement("span");
+    layer.className = "festival-confetti";
+    layer.setAttribute("aria-hidden", "true");
+    timer.append(layer);
+    const colors = ["#ee9951", "#8a82ea", "#32aa92", "#e66f88", "currentColor"];
+    for (let i = 0; i < 26; i++) {
+      const piece = document.createElement("i");
+      piece.style.background = colors[i % colors.length];
+      layer.append(piece);
+      const x = (Math.random() - 0.5) * Math.min(layer.clientWidth - 20, 300);
+      const rise = 46 + Math.random() * 66;
+      const spin = (Math.random() - 0.5) * 900;
+      const flight = piece.animate(
+        Array.from({ length: 17 }, (_, frame) => {
+          const t = frame / 16;
+          return {
+            transform: `translate(${x * t}px, ${-4 * rise * t * (1 - t) + 64 * t * t}px) rotate(${spin * t}deg) rotateY(${720 * t}deg)`,
+            opacity: Math.min(1, (1 - t) * 3),
+          };
+        }),
+        {
+          duration: 950 + Math.random() * 400,
+          delay: Math.random() * 100,
+          fill: "both",
+        },
       );
-      if (t <= 0) {
-        timer!.textContent =
-          t > -33300 ? "Symposium in progress" : "Symposium concluded";
+      flight.onfinish = () => {
+        piece.remove();
+        if (!layer.childElementCount) layer.remove();
+      };
+    }
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    const timer = document.querySelector<HTMLElement>(".timer[data-date]");
+    if (!timer) return;
+    const start = Date.parse(timer.dataset.date + "T08:30:00+05:30");
+    const end = Date.parse(timer.dataset.date + "T17:45:00+05:30");
+    const clock = timer.querySelector<HTMLElement>('[role="timer"]')!;
+    const numbers = clock.querySelectorAll("b");
+    const [live, ended] = timer.querySelectorAll("a");
+    let timeout: number;
+
+    function update() {
+      window.clearTimeout(timeout);
+      const now = Date.now();
+      const focused = live === document.activeElement;
+      const opening = !clock.hidden && now >= start && now < end;
+      const closing = !live.hidden && now >= end;
+      clock.hidden = now >= start;
+      live.hidden = now < start || now >= end;
+      ended.hidden = now < end;
+      if (opening || closing) celebrate(timer);
+      if (now >= end) {
+        if (focused) ended.focus({ preventScroll: true });
         return;
       }
+      if (now >= start) {
+        timeout = window.setTimeout(update, end - now);
+        return;
+      }
+      const remaining = start - now;
+      const t = Math.ceil(remaining / 1000);
       const values = [
         Math.floor(t / 86400),
         Math.floor(t / 3600) % 24,
         Math.floor(t / 60) % 60,
         t % 60,
       ];
-      numbers.forEach(
-        (n, i) => (n.textContent = String(values[i]).padStart(2, "0")),
-      );
+      numbers.forEach((n, i) => {
+        const value = String(values[i]).padStart(2, "0");
+        if (n.textContent !== value) n.textContent = value;
+      });
+      timeout = window.setTimeout(update, remaining % 1000 || 1000);
     }
-    tick();
-    const interval = setInterval(tick, 1000);
+    update();
+    document.addEventListener("visibilitychange", update);
+    window.addEventListener("pageshow", update);
     document.addEventListener(
       "astro:before-swap",
-      () => clearInterval(interval),
+      () => {
+        window.clearTimeout(timeout);
+        document.removeEventListener("visibilitychange", update);
+        window.removeEventListener("pageshow", update);
+      },
       { once: true },
     );
   });

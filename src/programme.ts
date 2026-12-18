@@ -1,10 +1,14 @@
 import { events } from "../events.json";
 
-export const groups = ["Technical", "Non-technical", "Standalone"] as const;
+export const groups = ["Flagship", "Technical", "Non-technical"] as const;
 export const programme = events.map((event, id) => ({
   ...event,
   id,
-  group: groups[event.standalone ? 2 : event.category === "TECHNICAL" ? 0 : 1],
+  slug: event.activity.toLowerCase().replaceAll(" ", "-"),
+  group:
+    groups[
+      event.category === "FLAGSHIP" ? 0 : event.category === "TECHNICAL" ? 1 : 2
+    ],
   team:
     event.minimum === event.maximum
       ? `Team of ${event.minimum}`
@@ -16,4 +20,4 @@ export const programme = events.map((event, id) => ({
 }));
 
 export const selectionGuide =
-  "Choose one event, or pair one technical event with one non-technical event. For example, you can enter Bug Flayer and Ad-Zap together. Buildathon and Franchise Auction must each be entered alone.";
+  "Choose one event, or pair one technical event with one non-technical event. For example, you can enter Bug Flayer and Ad-Zap together. Buildathon and IPL Auction must each be entered alone.";

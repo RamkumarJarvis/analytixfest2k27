@@ -4,6 +4,7 @@ const browser = await chromium.launch({ channel: "chrome" });
 try {
   for (const mobile of [true, false]) {
     const page = await browser.newPage({
+      colorScheme: "dark",
       viewport: mobile
         ? { width: 390, height: 844 }
         : { width: 1280, height: 800 },

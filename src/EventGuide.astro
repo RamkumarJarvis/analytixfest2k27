@@ -13,7 +13,10 @@ import { ArrowUpRight, Plus, Clock, MapPin, Users } from "@lucide/astro";
   <div class="guide-head">
     <div>
       <h2 id="guide-title">
-        <StaggeredText external as="span" text="Explore" /> <em><StaggeredText external as="span" text="events." /></em>
+        <StaggeredText external as="span" text="Explore" />{" "}
+        <em>
+          <StaggeredText external as="span" text="events." />
+        </em>
       </h2>
       <nav aria-label="Browse competitions">
         {groups.map((group) => (
@@ -23,7 +26,11 @@ import { ArrowUpRight, Plus, Clock, MapPin, Users } from "@lucide/astro";
       </nav>
     </div>
     <div class="guide-choice">
-      <StaggeredText external as="p" text="Enter one event or pair a technical event with a non-technical one." />
+      <StaggeredText
+        external
+        as="p"
+        text="Enter one event or pair a technical event with a non-technical one."
+      />
       <details>
         <summary>Which events can I combine?</summary>
         <p>{selectionGuide}</p>
@@ -39,14 +46,18 @@ import { ArrowUpRight, Plus, Clock, MapPin, Users } from "@lucide/astro";
           .map((e) => (
             <article class="competition" id={"event-" + e.id}>
               <div class="listing">
-                <div class="print">
+                <a
+                  class="print"
+                  href={"/events/" + e.slug}
+                  aria-label={"Explore " + e.activity}
+                >
                   <img
                     loading="lazy"
                     decoding="async"
                     src={"/events/" + e.id + ".jpg"}
                     alt=""
                   />
-                </div>
+                </a>
                 <div>
                   <StaggeredText external as="h4" text={e.activity} />
                   <StaggeredText external as="p" text={e.purpose} />
@@ -72,15 +83,18 @@ import { ArrowUpRight, Plus, Clock, MapPin, Users } from "@lucide/astro";
                   Register <ArrowUpRight size={16} />
                 </a>
               </div>
+              <a
+                class="read-event"
+                href={"/events/" + e.slug}
+                aria-label={"View " + e.activity + " rules and rounds"}
+              >
+                View full rules <ArrowUpRight size={17} />
+              </a>
               <details>
                 <summary>
                   <Plus size={16} />
-                  Rules &amp; contacts
-                  {e.notice && (
-                    <span class="caution">
-                      {e.id === 0 ? "Confirm time" : "Confirm room"}
-                    </span>
-                  )}
+                  Quick facts &amp; contacts
+                  {e.notice && <span class="caution">Confirm room</span>}
                   <span class="sr-only"> for {e.activity}</span>
                 </summary>
                 {e.notice && <p class="notice">{e.notice}</p>}

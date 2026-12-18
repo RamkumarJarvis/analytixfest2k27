@@ -10,18 +10,39 @@ import { Sun, Moon } from "@lucide/astro";
 import { ClientRouter } from "astro:transitions";
 import Navigation from "../bits/navigation-2";
 import Footer from "../bits/footer-8";
+import type { programme } from "../programme";
+interface Props {
+  event?: (typeof programme)[number];
+}
+const { event } = Astro.props;
 const home = Astro.url.pathname === "/";
+const registration = !home && !event;
+const entry = event ? "/register?event=" + event.id : "/register";
 const origin = "https://analytixfest2k27-woad.vercel.app";
-const canonical = new URL(home ? "/" : "/register", origin).href;
-const title = home
-  ? "AnalytixFest 2K27 | Bishop Heber College"
-  : "Registration · AnalytixFest 2K27 | Bishop Heber College";
-const description = home
-  ? "Explore nine intercollegiate competitions at Bishop Heber College, Tiruchirappalli, on 19 January 2027. Find team sizes, venues and the day's schedule."
-  : "Choose your AnalytixFest events, check team sizes and review fees for 19 January 2027 at Bishop Heber College, Tiruchirappalli.";
-const image = new URL("/analytixfest-2027.jpg", origin).href;
-const alt =
-  "AnalytixFest 2K27, 19 January 2027, at the Bishop Heber College entrance in Tiruchirappalli.";
+const canonical = new URL(
+  event ? "/events/" + event.slug : home ? "/" : "/register",
+  origin,
+).href;
+const title = event
+  ? event.activity + " · AnalytixFest 2K27 | Bishop Heber College"
+  : home
+    ? "AnalytixFest 2K27 | Bishop Heber College"
+    : "Registration · AnalytixFest 2K27 | Bishop Heber College";
+const description = event
+  ? event.purpose +
+    " " +
+    event.team +
+    " · 19 January 2027 · Bishop Heber College. Read the rules, rounds and registration details."
+  : home
+    ? "Explore nine intercollegiate competitions at Bishop Heber College, Tiruchirappalli, on 19 January 2027. Find team sizes, venues and the day's schedule."
+    : "Choose your AnalytixFest events, check team sizes and review fees for 19 January 2027 at Bishop Heber College, Tiruchirappalli.";
+const image = new URL(
+  event ? "/events/" + event.id + ".jpg" : "/analytixfest-2027.jpg",
+  origin,
+).href;
+const alt = event
+  ? event.activity + " at AnalytixFest 2K27, event illustration"
+  : "AnalytixFest 2K27, 19 January 2027, at the Bishop Heber College entrance in Tiruchirappalli.";
 ---
 
 <!doctype html>
@@ -40,8 +61,8 @@ const alt =
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
     <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={event ? "960" : "1200"} />
+    <meta property="og:image:height" content={event ? "540" : "630"} />
     <meta property="og:image:alt" content={alt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -51,10 +72,9 @@ const alt =
     <link rel="icon" href="/crest.png" />
     <ClientRouter fallback="swap" />
     <script is:inline>
-      try {
-        if (localStorage.getItem("festival-theme") === "light")
-          document.documentElement.dataset.theme = "light";
-      } catch {}
+      // Resolve the device theme before paint, even with storage disabled.
+      document.documentElement.dataset.theme =
+        matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
       // Only a document load gets the crest reveal. Astro swaps replace this attribute.
       if (
         !window.festivalOpened &&
@@ -103,11 +123,17 @@ const alt =
       </style>
     </noscript>
   </head>
-  <body id="top" class:list={["home", { "registration-page": !home }]}>
+  <body
+    id="top"
+    class:list={[
+      "home",
+      { "registration-page": registration, "event-page": !!event },
+    ]}
+  >
     <a class="skip" href="#main">
       Skip to content
     </a>
-    <Navigation client:load home={home} />
+    <Navigation client:load entry={registration ? undefined : entry} />
     <button
       class="theme-key"
       type="button"
@@ -135,7 +161,7 @@ const alt =
       <slot />
     </main>
     <div class="footer-entrance">
-      <Footer home={home} />
+      <Footer entry={registration ? undefined : entry} />
     </div>
     <script>
       import { installMotion } from "../motion";

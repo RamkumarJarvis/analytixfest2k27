@@ -14,15 +14,14 @@
   "events": [
     {
       "activity": "Buildathon",
-      "purpose": "Extend an open-source project and defend your prototype.",
-      "notice": "Time unconfirmed. The programme lists 10:45 AM – 4:00 PM instead. Check with the coordinators.",
+      "purpose": "Adapt an open-source project in a 100-minute sprint, then demonstrate and defend your prototype.",
       "sourceTitle": "VECNA'S PARADOX",
       "category": "FLAGSHIP",
       "standalone": true,
       "minimum": 3,
       "maximum": 4,
       "time": "10:30 AM – 3:45 PM",
-      "venue": "Old Auditorium Lab",
+      "venue": "PG Lab, 1st Floor, PG Block",
       "summary": "Bring configured laptops. Extend a licensed open-source project, complete a 100-minute sprint and defend the prototype.",
       "coordinators": [
         {
@@ -42,9 +41,9 @@
       "category": "TECHNICAL",
       "standalone": false,
       "minimum": 1,
-      "maximum": 2,
+      "maximum": 3,
       "time": "10:30 AM – 01:00 PM",
-      "venue": "Classroom 304, 3rd Floor, Admin Block",
+      "venue": "Classroom 305, 3rd Floor, Admin Block",
       "summary": "Submit a 250–300 word PDF abstract. Finalists email slides ahead, bring a USB copy and arrive 30 minutes early in formal dress.",
       "coordinators": [
         {
@@ -66,7 +65,7 @@
       "minimum": 1,
       "maximum": 2,
       "time": "10:30 AM – 01:00 PM",
-      "venue": "CS Lab 1 & 2, PG Block",
+      "venue": "Lab 09, 3rd Floor, Admin Block",
       "summary": "Answer 30 questions on algorithms, Java and Python in 20 minutes. Finalists debug seven programs. No internet, phones or AI.",
       "coordinators": [
         {
@@ -82,14 +81,13 @@
     {
       "activity": "Data Investigation",
       "purpose": "Turn a raw dataset into an Excel or Power BI dashboard.",
-      "notice": "Confirm the room with the coordinators. Prompt Engineering is listed here at the same time.",
       "sourceTitle": "HELLFIRE QUERY",
       "category": "TECHNICAL",
       "standalone": false,
-      "minimum": 1,
+      "minimum": 2,
       "maximum": 2,
       "time": "10:30 AM – 01:00 PM",
-      "venue": "CS Lab 3, PG Block",
+      "venue": "Multipurpose Auditorium",
       "summary": "Bring a laptop. After a quiz, clean the supplied data and build an original dashboard using Excel or Power BI.",
       "coordinators": [
         {
@@ -105,14 +103,13 @@
     {
       "activity": "Prompt Engineering",
       "purpose": "Write a prompt that reproduces a reference image.",
-      "notice": "Confirm the room with the coordinators. Data Investigation is listed here at the same time.",
       "sourceTitle": "Promptecna",
       "category": "TECHNICAL",
       "standalone": false,
       "minimum": 1,
       "maximum": 2,
       "time": "10:30 AM – 01:00 PM",
-      "venue": "CS Lab 3, PG Block",
+      "venue": "CS Lab 3, CS Block",
       "summary": "Recreate a reference image with an original prompt. Submit the image and exact prompt.",
       "coordinators": [
         {
@@ -126,16 +123,15 @@
       ]
     },
     {
-      "activity": "Franchise Auction",
+      "activity": "IPL Auction",
       "purpose": "Draft an IPL squad in a simulated auction.",
-      "notice": "Confirm the afternoon venue. Ad-Zap is also listed in the auditorium.",
       "sourceTitle": "ARCADE DRAFT",
       "category": "NON-TECHNICAL",
       "standalone": true,
       "minimum": 2,
       "maximum": 2,
       "time": "10:30 AM – 03:45 PM",
-      "venue": "Multipurpose Auditorium",
+      "venue": "Classroom 304, 3rd Floor, Admin Block",
       "summary": "Take an IPL quiz, then draft 12 players under role limits with a virtual ₹100 crore budget. Bids are binding.",
       "coordinators": [
         {
@@ -146,7 +142,8 @@
           "name": "Vijay",
           "phone": "+91 6382243451"
         }
-      ]
+      ],
+      "notice": "IPL Auction and Corporate Walk both list Classroom 304 from 1:45 to 3:45 PM. Confirm the room with the coordinators."
     },
     {
       "activity": "Corporate Walk",
@@ -168,20 +165,20 @@
           "name": "Thanusiya",
           "phone": "+918667319551"
         }
-      ]
+      ],
+      "notice": "IPL Auction and Corporate Walk both list Classroom 304 from 1:45 to 3:45 PM. Confirm the room with the coordinators."
     },
     {
       "activity": "Ad-Zap",
       "purpose": "Create and perform an advertisement on a surprise topic.",
-      "notice": "Confirm the venue. Franchise Auction is also listed in the auditorium.",
       "sourceTitle": "SURFER BOY PITCH",
       "category": "NON-TECHNICAL",
       "standalone": false,
-      "minimum": 5,
+      "minimum": 3,
       "maximum": 6,
       "time": "01:45 PM – 04:00 PM",
       "venue": "Multipurpose Auditorium",
-      "summary": "Prelims apply above five teams. Finalists draw a topic and get five minutes each to prepare and perform.",
+      "summary": "Draw a topic and performance slot. Your team has five minutes to prepare and five minutes on stage. Check whether screening applies.",
       "coordinators": [
         {
           "name": "Divya",
@@ -199,17 +196,18 @@
       "sourceTitle": "DUNGEONS & DATA",
       "category": "NON-TECHNICAL",
       "standalone": false,
-      "minimum": 3,
-      "maximum": 4,
-      "time": "01:45 PM – 04:00 PM",
-      "venue": "Campus Open Playfield",
+      "minimum": 2,
+      "maximum": 2,
+      "time": "03:45 PM – 04:30 PM",
+      "venue": "Classroom to be confirmed",
       "summary": "Qualify through a knowledge and aptitude test. Follow clues in order without outside help or unauthorised devices.",
       "coordinators": [
         {
           "name": "Jerlin",
           "phone": "+918637691324"
         }
-      ]
+      ],
+      "notice": "Ask the coordinators for the starting classroom. Only one pair per college may enter."
     }
   ]
 }
